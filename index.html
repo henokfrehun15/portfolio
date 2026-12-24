@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio starter website for Jordan Lee, software engineer."
+    />
+    <title>Jordan Lee — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">Jordan Lee</a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="container">
+          <h1 class="hero-title">
+            Software engineer building fast, accessible web applications and
+            developer tools.
+          </h1>
+          <p class="hero-summary">
+            Replace this introduction with a short line about what you make, the
+            kinds of problems you enjoy solving, and what you are looking for
+            next.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View selected work</a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="work-heading">Selected work</h2>
+            <p class="section-note">
+              Replace these sample projects with your own case studies, repos,
+              or live demos.
+            </p>
+          </div>
+
+          <ul class="project-list">
+            <li class="project-row">
+              <div class="project-main">
+                <h3 class="project-title">
+                  <a href="#contact" class="project-link">Fieldnote Docs</a>
+                </h3>
+                <p class="project-desc">
+                  Collaborative markdown workspace with instant full-text search
+                  and keyboard-first navigation for small engineering teams.
+                </p>
+                <p class="project-stack">TypeScript, React, PostgreSQL</p>
+              </div>
+              <div class="project-meta">
+                <span class="project-year">2026</span>
+                <a class="text-link" href="#contact">View details</a>
+              </div>
+            </li>
+
+            <li class="project-row">
+              <div class="project-main">
+                <h3 class="project-title">
+                  <a href="#contact" class="project-link">Pulse Metrics API</a>
+                </h3>
+                <p class="project-desc">
+                  Lightweight ingestion service that collects latency metrics
+                  and generates daily anomaly summaries over HTTP.
+                </p>
+                <p class="project-stack">Python, FastAPI, Docker</p>
+              </div>
+              <div class="project-meta">
+                <span class="project-year">2025</span>
+                <a class="text-link" href="#contact">View details</a>
+              </div>
+            </li>
+
+            <li class="project-row">
+              <div class="project-main">
+                <h3 class="project-title">
+                  <a href="#contact" class="project-link">Civic Transit Map</a>
+                </h3>
+                <p class="project-desc">
+                  Mobile-friendly route lookup and live arrival board focused on
+                  high contrast, screen-reader clarity, and low bandwidth.
+                </p>
+                <p class="project-stack">HTML, CSS, JavaScript, GTFS</p>
+              </div>
+              <div class="project-meta">
+                <span class="project-year">2024</span>
+                <a class="text-link" href="#contact">View details</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div>
+            <h2 id="about-heading">About</h2>
+            <div class="prose">
+              <p>
+                I focus on reliable backend systems and clean, usable frontend
+                interfaces. Most of my work sits at the intersection of
+                performance, accessibility, and clear technical writing.
+              </p>
+              <p>
+                Update this section with your background, education, current
+                location, and the tools you use day to day.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-details">
+            <div class="detail-group">
+              <h3>Capabilities</h3>
+              <ul class="clean-list">
+                <li>Frontend engineering and accessible UI</li>
+                <li>REST APIs and relational database design</li>
+                <li>Testing, CI pipelines, and performance tuning</li>
+              </ul>
+            </div>
+
+            <div class="detail-group">
+              <h3>Experience</h3>
+              <ul class="timeline-list">
+                <li>
+                  <span class="timeline-role">Software Engineer, Acme Co</span>
+                  <span class="timeline-date">2024–Present</span>
+                </li>
+                <li>
+                  <span class="timeline-role">Junior Developer, Studio North</span>
+                  <span class="timeline-date">2022–2024</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div>
+            <h2 id="contact-heading">Contact</h2>
+            <p class="prose-lead">
+              Interested in working together or discussing a project? Send a
+              note using the form or email me directly.
+            </p>
+
+            <div class="email-row">
+              <a class="email-link" href="mailto:hello@example.com">
+                hello@example.com
+              </a>
+              <button
+                type="button"
+                class="copy-button"
+                data-copy-email="hello@example.com"
+              >
+                Copy email
+              </button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <ul class="social-list" aria-label="External links">
+              <li><a class="text-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
+              <li><a class="text-link" href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a class="text-link" href="#top">Resume</a></li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+
+            <button class="button button-primary" type="submit">
+              Send message
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year">2026</span> Jordan Lee</p>
+        <a class="text-link" href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
