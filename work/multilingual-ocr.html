@@ -29,8 +29,10 @@
     <link rel="stylesheet" href="../assets/css/layout.css" />
     <link rel="stylesheet" href="../assets/css/components.css" />
     <link rel="stylesheet" href="../assets/css/work.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
   </head>
-  <body>
+  <body class="case--ocr">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -66,6 +68,7 @@
       </ul>
       <div class="nav-panel-foot">
         <a href="mailto:Henokfrehun15@gmail.com">Henokfrehun15@gmail.com</a>
+        <a href="tel:+251980488026">+251 980 488 026</a>
         <span>Addis Ababa, Ethiopia · UTC+3</span>
         <a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -88,6 +91,58 @@
             with no network connection at all — because the places it has to work
             often don't have one.
           </p>
+          <div class="case-plate reveal" data-plate="light">
+          <svg viewBox="0 0 480 300" role="img" aria-label="Mock camera view: a phone scanning a page of Ethiopic text, one line detected and recognised on the right with a confidence score.">
+                              <defs>
+                                <linearGradient id="ocr-beam" x1="0" y1="0" x2="1" y2="0">
+                                  <stop offset="0" stop-color="#f0a63c" stop-opacity="0" />
+                                  <stop offset="0.5" stop-color="#f0a63c" stop-opacity="0.55" />
+                                  <stop offset="1" stop-color="#f0a63c" stop-opacity="0" />
+                                </linearGradient>
+                              </defs>
+                              <rect width="480" height="300" fill="#f4f7fb" />
+                              <rect x="40" y="22" width="152" height="256" rx="20" fill="#ffffff" stroke="#17212B" stroke-opacity="0.22" />
+                              <rect x="50" y="48" width="132" height="164" rx="8" fill="#e9eef5" />
+                              <g fill="#17212B" fill-opacity="0.34">
+                                <rect x="62" y="62" width="104" height="6" rx="1" />
+                                <rect x="62" y="78" width="88" height="6" rx="1" />
+                                <rect x="62" y="94" width="110" height="6" rx="1" />
+                                <rect x="62" y="126" width="96" height="6" rx="1" />
+                                <rect x="62" y="142" width="106" height="6" rx="1" />
+                                <rect x="62" y="174" width="82" height="6" rx="1" />
+                                <rect x="62" y="190" width="100" height="6" rx="1" />
+                              </g>
+                              <rect x="56" y="118" width="120" height="24" fill="none" stroke="#e2861f" stroke-width="1.8" />
+                              <g stroke="#e2861f" stroke-width="2.6" stroke-linecap="round">
+                                <path d="M56 124v-6h7" />
+                                <path d="M176 124v-6h-7" />
+                                <path d="M56 136v6h7" />
+                                <path d="M176 136v6h-7" />
+                              </g>
+                              <rect x="50" y="106" width="132" height="3" fill="url(#ocr-beam)" />
+                              <rect x="50" y="110" width="132" height="10" fill="url(#ocr-beam)" opacity="0.5" />
+                              <rect x="86" y="228" width="60" height="8" rx="4" fill="#17212B" fill-opacity="0.12" />
+                              <path d="M196 122h22" stroke="#17212B" stroke-opacity="0.35" stroke-dasharray="3 3" />
+                              <text x="228" y="46" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#7b8a9c">RECOGNISED · LINE 04</text>
+                              <g fill="#17212B" fill-opacity="0.52">
+                                <rect x="228" y="58" width="132" height="8" rx="1" />
+                                <rect x="228" y="76" width="180" height="8" rx="1" />
+                                <rect x="228" y="94" width="96" height="8" rx="1" />
+                              </g>
+                              <text x="228" y="132" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#7b8a9c">ETHIOPIC → LATIN</text>
+                              <rect x="228" y="142" width="180" height="6" rx="3" fill="#17212B" fill-opacity="0.1" />
+                              <rect x="228" y="142" width="169" height="6" rx="3" fill="#e2861f" />
+                              <text x="228" y="166" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#7b8a9c">CONF 0.94 · ON-DEVICE</text>
+                              <path d="M228 182h180" stroke="#17212B" stroke-opacity="0.12" />
+                              <g font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.1" fill="#7b8a9c">
+                                <text x="228" y="204">YOLOv8 DETECTOR</text>
+                                <text x="228" y="222">CRNN RECOGNISER</text>
+                                <text x="228" y="240">TFLITE · INT8</text>
+                              </g>
+                              <rect x="228" y="256" width="180" height="1" fill="#17212B" fill-opacity="0.12" />
+                              <text x="228" y="272" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.1" fill="#9aa7b6">NO NETWORK REQUIRED</text>
+                            </svg>
+          </div>
           <dl class="case-meta">
             <div>
               <dt>Role</dt>
@@ -106,6 +161,11 @@
               <dd>YOLOv8 · CRNN · TFLite</dd>
             </div>
           </dl>
+
+          <div class="case-links">
+            <a class="btn btn--ghost btn--small" href="https://github.com/henokfrehun15/ocrappnew" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          </div>
+
         </div>
 
         <div class="case-layout">

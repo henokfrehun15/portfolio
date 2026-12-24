@@ -28,6 +28,12 @@
   --glow: rgba(92, 232, 210, 0.32);
   --glow-soft: rgba(92, 232, 210, 0.1);
 
+  /* One accent per project, so the work reads as four systems ------------ */
+  --accent-rag: #5ce8d2;
+  --accent-ocr: #f6b25c;
+  --accent-bethel: #ff9b8a;
+  --accent-react: #a9b8ff;
+
   /* Type ------------------------------------------------------------------ */
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;

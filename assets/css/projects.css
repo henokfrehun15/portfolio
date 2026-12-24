@@ -1,0 +1,196 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — project identity
+   Each project carries its own accent and its own plate treatment, so the
+   four cards read as four different systems and each case study picks up
+   that same colour when it opens.
+   ========================================================================== */
+
+/* Accents ---------------------------------------------------------------- */
+
+.project {
+  --accent: var(--cobalt);
+  --accent-soft: var(--glow-soft);
+}
+
+.project--rag {
+  --accent: var(--accent-rag);
+  --accent-soft: rgba(92, 232, 210, 0.12);
+}
+
+.project--ocr {
+  --accent: var(--accent-ocr);
+  --accent-soft: rgba(246, 178, 92, 0.12);
+}
+
+.project--bethel {
+  --accent: var(--accent-bethel);
+  --accent-soft: rgba(255, 155, 138, 0.12);
+}
+
+.project--react {
+  --accent: var(--accent-react);
+  --accent-soft: rgba(169, 184, 255, 0.12);
+}
+
+.project .project-kicker .dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-soft);
+}
+
+.project:hover .project-title a,
+.project .project-cta {
+  color: var(--accent);
+}
+
+.project::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft) 0%,
+    rgba(5, 8, 15, 0) 62%
+  );
+}
+
+.project:hover .project-frame {
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  box-shadow: 0 44px 90px -46px rgba(0, 0, 0, 1),
+    0 0 48px -14px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+/* Plates: two dark schematics, two light specimen plates ---------------- */
+
+.project-frame[data-plate="dark"] {
+  background: radial-gradient(125% 130% at 18% 0%, #0d1927 0%, #070d16 62%);
+  border-color: rgba(233, 240, 250, 0.12);
+}
+
+.project-frame[data-plate="dark"] .frame-label {
+  color: #7f93a8;
+  border-bottom-color: rgba(233, 240, 250, 0.12);
+}
+
+.project--ocr .project-frame[data-plate="light"] {
+  background: linear-gradient(168deg, #ffffff 0%, #edf3fa 100%);
+}
+
+.project--bethel .project-frame[data-plate="light"] {
+  background: linear-gradient(168deg, #fffdfb 0%, #f7f0ea 100%);
+}
+
+/* Card actions: case study link plus the real project links ------------- */
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  margin-top: 0.4rem;
+}
+
+.project-actions .project-cta {
+  margin-top: 0;
+}
+
+.project-link {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  background: transparent;
+  transition: background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.project-link svg {
+  width: 11px;
+  height: 11px;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Case study pages: the project's accent replaces the site accent ------- */
+
+.case--ocr {
+  --cobalt: #f6b25c;
+  --cobalt-deep: #d08a2a;
+  --glow: rgba(246, 178, 92, 0.32);
+  --glow-soft: rgba(246, 178, 92, 0.1);
+}
+
+.case--bethel {
+  --cobalt: #ff9b8a;
+  --cobalt-deep: #e07a68;
+  --glow: rgba(255, 155, 138, 0.32);
+  --glow-soft: rgba(255, 155, 138, 0.1);
+}
+
+.case--react {
+  --cobalt: #a9b8ff;
+  --cobalt-deep: #8494e8;
+  --glow: rgba(169, 184, 255, 0.32);
+  --glow-soft: rgba(169, 184, 255, 0.1);
+}
+
+/* Hero plate on a case study ------------------------------------------- */
+
+.case-plate {
+  position: relative;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--ink-line);
+  background: var(--cloud);
+  box-shadow: 0 40px 80px -60px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.case-plate[data-plate="dark"] {
+  background: radial-gradient(125% 135% at 18% 0%, #0d1927 0%, #070d16 62%);
+  border-color: var(--ink-line);
+}
+
+.case-plate svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Live site / GitHub links under the case study meta -------------------- */
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.case-links .btn {
+  gap: 0.4rem;
+}
+
+.case-links .btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 640px) {
+  .project-actions {
+    gap: 0.6rem 0.75rem;
+  }
+
+  .project-link {
+    font-size: 0.625rem;
+  }
+}

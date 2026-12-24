@@ -1,0 +1,153 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — motion
+   Entrance, hover and ambient motion. Everything here is additive: nothing
+   moves text while it is being read, nothing shifts layout, and every rule
+   is switched off for visitors who prefer reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance ------------------------------------------------------- */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-copy > * {
+    animation: rise 820ms var(--ease-out) both;
+  }
+
+  .hero-copy > *:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  .hero-copy > *:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .hero-copy > *:nth-child(3) {
+    animation-delay: 210ms;
+  }
+
+  .hero-copy > *:nth-child(4) {
+    animation-delay: 300ms;
+  }
+
+  .hero-copy > *:nth-child(5) {
+    animation-delay: 380ms;
+  }
+
+  .hero-visual {
+    animation: rise 1000ms var(--ease-out) 200ms both;
+  }
+
+  /* Ambient aurora behind the hero -------------------------------------- */
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(-2%, -1%, 0) scale(1);
+      opacity: 0.75;
+    }
+    to {
+      transform: translate3d(3%, 2%, 0) scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  .hero-aurora {
+    animation: aurora-drift 26s var(--ease-in-out) infinite alternate;
+  }
+
+  /* Staggered groups ---------------------------------------------------- */
+  .skills-grid.reveal .skill,
+  .how-list.reveal li,
+  .more-work.reveal a {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  }
+
+  .skills-grid.reveal.is-visible .skill,
+  .how-list.reveal.is-visible li,
+  .more-work.reveal.is-visible a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skills-grid.reveal.is-visible .skill:nth-child(2),
+  .how-list.reveal.is-visible li:nth-child(2),
+  .more-work.reveal.is-visible a:nth-child(3) {
+    transition-delay: 80ms;
+  }
+
+  .skills-grid.reveal.is-visible .skill:nth-child(3),
+  .how-list.reveal.is-visible li:nth-child(3),
+  .more-work.reveal.is-visible a:nth-child(4) {
+    transition-delay: 160ms;
+  }
+
+  .skills-grid.reveal.is-visible .skill:nth-child(4),
+  .how-list.reveal.is-visible li:nth-child(4),
+  .more-work.reveal.is-visible a:nth-child(5) {
+    transition-delay: 240ms;
+  }
+
+  /* Pointer hover feedback --------------------------------------------- */
+  .skill,
+  .more-work a,
+  .timeline li,
+  .social-list a,
+  .btn {
+    transition: transform var(--dur-med) var(--ease-out),
+      border-color var(--dur-med) var(--ease-out),
+      background var(--dur-med) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .skill:hover,
+  .skill:focus-within {
+    transform: translateY(-3px);
+  }
+
+  .more-work a:hover {
+    transform: translateX(4px);
+  }
+
+  .timeline li:hover {
+    transform: translateX(3px);
+  }
+
+  .social-list a:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Eyebrow marker pulse ----------------------------------------------- */
+  @keyframes mark-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--glow);
+      opacity: 1;
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(92, 232, 210, 0);
+      opacity: 0.7;
+    }
+  }
+
+  .eyebrow .mark {
+    animation: mark-pulse 3.4s var(--ease-in-out) infinite;
+  }
+
+  /* Case study chapter labels ------------------------------------------ */
+  .case-chapter .chapter-label {
+    transition: color var(--dur-med) var(--ease-out);
+  }
+
+  .case-chapter:hover .chapter-label {
+    color: var(--cobalt);
+  }
+}

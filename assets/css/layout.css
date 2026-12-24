@@ -425,11 +425,26 @@ body.nav-open .nav-panel {
   min-height: clamp(280px, 36vw, 440px);
 }
 
+/* Slow aurora wash behind the hero; the drift lives in motion.css */
+.hero-aurora {
+  position: absolute;
+  inset: -18% -12% 4%;
+  z-index: -1;
+  background: radial-gradient(
+      34% 40% at 70% 32%,
+      rgba(92, 232, 210, 0.2) 0%,
+      rgba(5, 8, 15, 0) 70%
+    ),
+    radial-gradient(30% 36% at 26% 66%, rgba(169, 184, 255, 0.16) 0%, rgba(5, 8, 15, 0) 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
 .hero-portrait {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(196px, 24vw, 300px);
+  width: clamp(230px, 26vw, 330px);
   aspect-ratio: 1;
   isolation: isolate;
 }
@@ -673,7 +688,7 @@ body.nav-open .nav-panel {
   }
 
   .hero-portrait {
-    width: clamp(200px, 34vw, 280px);
+    width: clamp(240px, 34vw, 300px);
   }
 
   .hero-copy {
