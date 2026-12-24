@@ -960,6 +960,70 @@
 @media (max-width: 640px) {
   .docs-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .doc-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem;
+  }
+
+  .doc-thumb {
+    width: 84px;
+    min-width: 84px;
+    height: 68px;
+    aspect-ratio: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--ink-line);
+  }
+
+  .doc-badge {
+    display: none;
+  }
+
+  .doc-body {
+    padding: 0;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .doc-body h3 {
+    font-size: 0.95rem;
+  }
+
+  .doc-meta {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .doc-actions {
+    padding-top: 0.45rem;
+    margin-top: 0.35rem;
+  }
+
+  .resume-banner {
+    padding: 1.15rem;
+    gap: 1rem;
+  }
+
+  .resume-banner-actions {
+    width: 100%;
+  }
+
+  .resume-banner-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .skill {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .project {
+    padding-block: 1.5rem;
+    gap: 1rem;
   }
 }
 
@@ -1281,7 +1345,7 @@
   }
 
   .about-figure {
-    order: -1;
+    order: 2;
     aspect-ratio: auto;
     min-height: 0;
   }

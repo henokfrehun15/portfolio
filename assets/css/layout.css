@@ -209,6 +209,10 @@ body.nav-open .menu-toggle .bars i:last-child {
     visibility 0s linear var(--dur-med);
 }
 
+body.nav-open {
+  overflow: hidden;
+}
+
 body.nav-open .nav-panel {
   opacity: 1;
   visibility: visible;
@@ -227,10 +231,10 @@ body.nav-open .nav-panel {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-xs);
-  padding-block: 0.9rem;
+  padding-block: 0.75rem;
   border-bottom: 1px solid var(--ink-line);
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 7vw, 2.25rem);
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -754,13 +758,30 @@ body.nav-open .nav-panel {
     white-space: nowrap;
   }
 
+  .hero-shell {
+    position: relative;
+    min-height: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.45rem);
+    max-width: calc(100% - 124px);
+    line-height: 1.02;
+  }
+
   .hero-visual {
-    margin-top: 1.5rem;
-    padding-block: 2.25rem 1.5rem;
+    position: absolute;
+    top: 3.1rem;
+    right: 0;
+    width: 112px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    align-items: center;
   }
 
   .hero-portrait {
-    width: clamp(190px, 54vw, 240px);
+    width: 112px;
   }
 
   .hero-meta {
