@@ -1048,10 +1048,21 @@
           <form
             class="contact-form reveal"
             id="contact-form"
+            action="https://formspree.io/f/mbgypvrj"
+            method="POST"
             data-mailto="Henokfrehun15@gmail.com"
             novalidate
           >
             <p class="form-head">Send a message</p>
+
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="position: absolute; left: -9999px; opacity: 0; pointer-events: none"
+            />
 
             <div class="field">
               <label for="name">Name</label>
@@ -1081,8 +1092,8 @@
               <p class="form-status" role="status" aria-live="polite"></p>
             </div>
             <p class="mono" style="color: var(--ink-soft); font-size: 0.75rem">
-              No tracking, no backend. This opens your email app with the message
-              ready to send.
+              Sent directly via Formspree. Or email
+              <a href="mailto:Henokfrehun15@gmail.com">Henokfrehun15@gmail.com</a>.
             </p>
           </form>
         </div>

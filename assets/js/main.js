@@ -322,7 +322,7 @@ if (form instanceof HTMLFormElement) {
     return firstInvalid;
   }
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (status) {
       status.classList.remove("is-error", "is-success");
@@ -339,19 +339,64 @@ if (form instanceof HTMLFormElement) {
       return;
     }
 
-    const nameValue = fields.name.value.trim();
-    const emailValue = fields.email.value.trim();
-    const messageValue = fields.message.value.trim();
+    const endpoint = form.getAttribute("action") || "";
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    const subject = encodeURIComponent(`Portfolio enquiry from ${nameValue}`);
-    const body = encodeURIComponent(`${messageValue}\n\n— ${nameValue}\n${emailValue}`);
-
-    if (status) {
-      status.textContent = "Opening your email app with the message ready to send.";
-      status.classList.add("is-success");
+    if (!endpoint) {
+      const nameValue = fields.name.value.trim();
+      const emailValue = fields.email.value.trim();
+      const messageValue = fields.message.value.trim();
+      const subject = encodeURIComponent(`Portfolio enquiry from ${nameValue}`);
+      const body = encodeURIComponent(`${messageValue}\n\n— ${nameValue}\n${emailValue}`);
+      if (status) {
+        status.textContent = "Opening your email app with the message ready to send.";
+        status.classList.add("is-success");
+      }
+      window.location.href = `mailto:${emailTarget}?subject=${subject}&body=${body}`;
+      return;
     }
 
-    window.location.href = `mailto:${emailTarget}?subject=${subject}&body=${body}`;
+    if (submitBtn) submitBtn.disabled = true;
+    if (status) status.textContent = "Sending...";
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        form.reset();
+        if (status) {
+          status.textContent = "Message sent — thanks for reaching out.";
+          status.classList.add("is-success");
+        }
+        return;
+      }
+
+      let errorMessage = `Could not send message. Please email ${emailTarget}.`;
+      try {
+        const data = await response.json();
+        if (data && Array.isArray(data.errors) && data.errors.length) {
+          errorMessage = data.errors.map((item) => item.message).join(" ");
+        }
+      } catch (parseError) {
+        /* keep generic fallback message */
+      }
+
+      if (status) {
+        status.textContent = errorMessage;
+        status.classList.add("is-error");
+      }
+    } catch (error) {
+      if (status) {
+        status.textContent = `Network error. Please email ${emailTarget} directly.`;
+        status.classList.add("is-error");
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   Object.values(fields).forEach((field) => {

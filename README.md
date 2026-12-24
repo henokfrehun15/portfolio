@@ -134,8 +134,7 @@ build command empty and publish directory `.`.
 **Vercel** — import the repo, framework preset *Other*, no build command, output
 directory `.`.
 
-The contact form has no backend by design: it validates in the browser and opens
-the visitor's email app with the message pre-filled. If you want submissions
-delivered without an email client, point the form at a static form service
-(Formspree, Netlify Forms) and replace the submit handler in
-`assets/js/main.js`.
+The contact form submits directly through Formspree (`action` on `#contact-form`
+in `index.html`) with client-side validation, a spam honeypot (`_gotcha`), and
+inline success/error feedback in `assets/js/main.js`. It falls back to standard
+HTML `POST` if JavaScript is disabled.
