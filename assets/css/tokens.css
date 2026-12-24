@@ -1,0 +1,52 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — design tokens
+   Palette, type scale and spacing for the whole site.
+   ========================================================================== */
+
+:root {
+  /* Colour ---------------------------------------------------------------- */
+  --paper: #f4f1e8;
+  --paper-deep: #eae4d5;
+  --cloud: #ffffff;
+  --ink: #17212b;
+  --ink-soft: #41505f;
+  --ink-line: rgba(23, 33, 43, 0.14);
+  --ink-line-strong: rgba(23, 33, 43, 0.3);
+  --cobalt: #2457d6;
+  --cobalt-deep: #1b3fa0;
+  --vermilion: #e95335;
+  --pistachio: #c8d9a5;
+
+  /* Type ------------------------------------------------------------------ */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step-hero: clamp(2.6rem, 6.9vw, 6.5rem);
+  --step-h2: clamp(1.95rem, 4.4vw, 3.5rem);
+  --step-h3: clamp(1.25rem, 1.7vw, 1.6rem);
+  --step-lead: clamp(1.0625rem, 1.3vw, 1.375rem);
+  --step-body: 1.0625rem;
+  --step-small: 0.8125rem;
+
+  /* Space ----------------------------------------------------------------- */
+  --space-2xs: 0.5rem;
+  --space-xs: 1rem;
+  --space-sm: 1.5rem;
+  --space-md: 2rem;
+  --space-lg: 3rem;
+  --space-xl: 4.5rem;
+  --space-2xl: clamp(5.5rem, 11vw, 10rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --max-width: 1440px;
+  --radius: 3px;
+  --header-h: 4.5rem;
+
+  /* Motion ---------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 800ms;
+}

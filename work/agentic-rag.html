@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic RAG for organisational documents — case study · Henok Frehun Tsige</title>
+    <meta
+      name="description"
+      content="Case study: a retrieval-augmented system at the Ethiopian Artificial Intelligence Institute — document ingestion, Elasticsearch retrieval, agentic workflows and a React interface."
+    />
+    <meta name="theme-color" content="#F4F1E8" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Agentic RAG for organisational documents — case study" />
+    <meta
+      property="og:description"
+      content="Ingestion, chunking, Elasticsearch retrieval and an agent that plans multi-step answers with tools, shipped in Docker behind a React interface."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/work.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../index.html#top">
+          <span class="monogram" aria-hidden="true">HF</span>
+          <span>Henok Frehun</span>
+          <span class="brand-role">Signal / Structure</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--small" href="../index.html#contact">Start a conversation</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+            <span class="bars" aria-hidden="true"><i></i><i></i></span>
+            <span>Menu</span>
+          </button>
+        </div>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <nav class="nav-panel" id="nav-panel" aria-label="Sections">
+      <ul>
+        <li><a href="../index.html#about"><span>01</span>About</a></li>
+        <li><a href="../index.html#skills"><span>02</span>Skills</a></li>
+        <li><a href="../index.html#work"><span>03</span>Work</a></li>
+        <li><a href="../index.html#contact"><span>04</span>Contact</a></li>
+      </ul>
+      <div class="nav-panel-foot">
+        <a href="mailto:Henokfrehun15@gmail.com">Henokfrehun15@gmail.com</a>
+        <span>Addis Ababa, Ethiopia · UTC+3</span>
+        <a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </nav>
+
+    <main id="main" class="case-main">
+      <div class="shell">
+        <div class="case-hero">
+          <a class="case-back" href="../index.html#work">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            All work
+          </a>
+          <p class="eyebrow"><span class="mark">Case study 02</span> · EAII · 2026</p>
+          <h1 class="case-title">Agentic RAG for organisational documents</h1>
+          <p class="case-standfirst">
+            Institutional knowledge is spread across documents nobody can search
+            properly. This system ingests them, retrieves the right passages, and
+            lets an agent work through multi-step questions with tools.
+          </p>
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Agentic AI Engineer</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>Aug 2026 — present</dd>
+            </div>
+            <div>
+              <dt>Organisation</dt>
+              <dd>Ethiopian AI Institute</dd>
+            </div>
+            <div>
+              <dt>Core stack</dt>
+              <dd>Python · Elasticsearch · React</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="case-layout">
+          <aside class="case-index" aria-label="On this page">
+            <p>On this page</p>
+            <a href="#overview">Overview</a>
+            <a href="#problem">The problem</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#decisions">Decisions</a>
+            <a href="#outcome">Outcome</a>
+            <a href="#next-steps">What I'd do next</a>
+          </aside>
+
+          <div class="case-chapters">
+            <section class="case-chapter reveal" id="overview">
+              <p class="chapter-label">01 — Overview</p>
+              <h2>Answers, not pages.</h2>
+              <p>
+                At the Ethiopian Artificial Intelligence Institute I built an
+                end-to-end retrieval-augmented generation system over
+                organisational documents. It covers the whole path: ingesting
+                documents, chunking them, indexing them in Elasticsearch,
+                retrieving the relevant passages, and letting an agent reason over
+                what came back before answering.
+              </p>
+              <p>
+                The interface is a React/Vite application, and the services are
+                containerised with Docker so the same stack runs on a laptop and
+                on institute hardware.
+              </p>
+              <div class="metrics">
+                <div>
+                  <span class="value">4</span>
+                  <span class="label">Stages: ingest → answer</span>
+                </div>
+                <div>
+                  <span class="value">1</span>
+                  <span class="label">Agent loop with tools</span>
+                </div>
+                <div>
+                  <span class="value">Docker</span>
+                  <span class="label">Identical dev + deploy</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="case-chapter reveal" id="problem">
+              <p class="chapter-label">02 — The problem</p>
+              <h2>Keyword search returns documents. People need answers.</h2>
+              <p>
+                The documents are real institutional material: reports, policy
+                text, procedures. They use exact terminology — article numbers,
+                programme names, defined terms — that a purely semantic search
+                tends to smooth away. At the same time, a plain keyword index
+                returns the whole document when the person needed two sentences
+                from page nine.
+              </p>
+              <p>
+                And some questions can't be answered by one lookup at all. They
+                need several retrievals, a comparison, or a calculation. That's
+                where a single-shot retrieval pipeline stops being enough and an
+                agent with tools starts to make sense.
+              </p>
+            </section>
+
+            <section class="case-chapter reveal" id="architecture">
+              <p class="chapter-label">03 — Architecture</p>
+              <h2>Four stages, one loop.</h2>
+
+              <figure class="artifact">
+                <svg viewBox="0 0 800 210" role="img" aria-label="Architecture diagram: documents are ingested and chunked, indexed in Elasticsearch, retrieved, passed to an agent with tools, and rendered in a React interface.">
+                  <defs>
+                    <marker id="cs2-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0 0 8 4 0 8z" fill="#17212B" fill-opacity="0.5" />
+                    </marker>
+                  </defs>
+                  <g stroke="#17212B" stroke-opacity="0.28" fill="#ffffff">
+                    <rect x="6" y="30" width="150" height="60" />
+                    <rect x="6" y="120" width="150" height="60" />
+                    <rect x="196" y="75" width="150" height="60" />
+                    <rect x="386" y="75" width="150" height="60" />
+                    <rect x="576" y="75" width="150" height="60" />
+                  </g>
+                  <g fill="#2457D6">
+                    <rect x="196" y="75" width="150" height="4" />
+                    <rect x="386" y="75" width="150" height="4" />
+                  </g>
+                  <rect x="6" y="30" width="150" height="4" fill="#17212B" fill-opacity="0.2" />
+                  <rect x="6" y="120" width="150" height="4" fill="#17212B" fill-opacity="0.2" />
+                  <rect x="576" y="75" width="150" height="4" fill="#E95335" />
+                  <g stroke="#17212B" stroke-opacity="0.5" marker-end="url(#cs2-arrow)" fill="none">
+                    <path d="M156 60h30v30" />
+                    <path d="M156 150h30v-30" />
+                    <path d="M346 105h34" />
+                    <path d="M536 105h34" />
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="13" fill="#17212B">
+                    <text x="20" y="58">Documents</text>
+                    <text x="210" y="103">Chunk + index</text>
+                    <text x="400" y="103">Retrieve top-k</text>
+                    <text x="590" y="103">Agent + tools</text>
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="11" fill="#41505F">
+                    <text x="20" y="76">mixed formats</text>
+                    <text x="210" y="121">Elasticsearch</text>
+                    <text x="400" y="121">hybrid relevance</text>
+                    <text x="590" y="121">plan · act · answer</text>
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="13" fill="#17212B">
+                    <text x="20" y="148">Chunks</text>
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="11" fill="#41505F">
+                    <text x="20" y="166">structure preserved</text>
+                  </g>
+                  <g stroke="#E95335" stroke-opacity="0.75" stroke-dasharray="3 3" fill="none">
+                    <path d="M651 135v40H300" />
+                  </g>
+                  <path d="M300 175 300 141" stroke="#E95335" stroke-opacity="0.75" stroke-dasharray="3 3" marker-end="url(#cs2-arrow)" />
+                  <text x="420" y="192" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#41505F">MULTI-STEP: RETRIEVE AGAIN WHEN THE ANSWER NEEDS IT</text>
+                  <text x="590" y="58" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#41505F">REACT UI</text>
+                </svg>
+                <figcaption>
+                  <span>Figure 01 — System architecture</span>
+                  <span>Python · Elasticsearch</span>
+                </figcaption>
+              </figure>
+
+              <ul class="case-list">
+                <li>
+                  <strong>Ingestion.</strong> Documents are read, normalised and
+                  split into chunks that follow their own structure — sections and
+                  articles stay intact, so a retrieved chunk is still a citable
+                  unit.
+                </li>
+                <li>
+                  <strong>Indexing.</strong> Chunks are written to Elasticsearch
+                  with the fields needed to filter and rank them: source, section,
+                  language, position.
+                </li>
+                <li>
+                  <strong>Retrieval.</strong> A question is rewritten into a
+                  query, the top passages come back, and relevance is judged
+                  before anything is generated.
+                </li>
+                <li>
+                  <strong>Agent.</strong> When the first retrieval isn't enough,
+                  the agent plans the next step, calls a tool — another search, a
+                  lookup, a calculation — and only then answers.
+                </li>
+                <li>
+                  <strong>Interface.</strong> A React/Vite app streams the answer
+                  and shows which passages it came from.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="decisions">
+              <p class="chapter-label">04 — Decisions</p>
+              <h2>The choices that mattered.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>Elasticsearch as the retrieval layer.</strong>
+                  Institutional vocabulary is exact. A hybrid of keyword matching
+                  and semantic ranking keeps article numbers and defined terms
+                  findable, where a vector-only index would blur them.
+                </li>
+                <li>
+                  <strong>Chunk by structure, not by character count.</strong>
+                  Fixed windows are easy and produce chunks that start mid-sentence
+                  and cite nothing. Respecting the document's own sections makes
+                  the output defensible.
+                </li>
+                <li>
+                  <strong>An agent loop, not one-shot generation.</strong>
+                  Multi-step questions are common enough that a loop pays for
+                  itself. The loop is bounded: if the first retrieval answers the
+                  question, it stops there.
+                </li>
+                <li>
+                  <strong>Docker from the first week.</strong> Model and index
+                  versions drift fast. One container definition meant the
+                  environment on my machine and the one on institute hardware
+                  stopped diverging.
+                </li>
+                <li>
+                  <strong>Show the sources.</strong> An answer without its passages
+                  is a rumour. The interface makes the evidence part of the answer,
+                  not a hidden tooltip.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="outcome">
+              <p class="chapter-label">05 — Outcome</p>
+              <h2>A working system, end to end.</h2>
+              <p>
+                The institute now has a single path from a pile of documents to a
+                context-aware answer: ingestion and indexing run as a pipeline,
+                agentic workflows handle multi-step tasks, and the React interface
+                is what people actually use. Everything runs in Docker, so the
+                deployment is reproducible rather than a series of remembered
+                steps.
+              </p>
+              <ul class="stack-row">
+                <li>Python</li>
+                <li>Elasticsearch</li>
+                <li>Agentic workflows</li>
+                <li>RAG</li>
+                <li>React</li>
+                <li>Vite</li>
+                <li>Docker</li>
+                <li>Git</li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="next-steps">
+              <p class="chapter-label">06 — What I'd do next</p>
+              <h2>Measure retrieval, not just answers.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>A retrieval evaluation set.</strong> Hand-labelled
+                  question → passage pairs, so chunking and ranking changes are
+                  judged by recall instead of vibes.
+                </li>
+                <li>
+                  <strong>Permission-aware retrieval.</strong> Not every document
+                  should be visible to every user, and that has to be enforced at
+                  the index, not the prompt.
+                </li>
+                <li>
+                  <strong>Citation-first answers.</strong> Every sentence tied to
+                  a passage, with a way to open the source at the right page.
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="case-next">
+          <p class="eyebrow">Next case study</p>
+          <a href="bethel-perfume-mart.html">
+            <span class="next-title">Bethel Perfume &amp; Mart</span>
+            <span class="next-meta">Live storefront · 2026 →</span>
+          </a>
+        </div>
+
+        <div class="case-cta">
+          <p>Working on retrieval or agents in production? I'd like to compare notes.</p>
+          <a class="btn btn--primary" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-top">
+          <h2><a href="mailto:Henokfrehun15@gmail.com">Let's build something that keeps working.</a></h2>
+          <div class="footer-cols">
+            <div>
+              <h3>Sections</h3>
+              <ul>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a href="../index.html#work">Work</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Elsewhere</h3>
+              <ul>
+                <li><a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li><a href="mailto:Henokfrehun15@gmail.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Henok Frehun Tsige · Addis Ababa</span>
+          <span>Hand-built with HTML, CSS &amp; Three.js</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="../assets/js/main.js"></script>
+  </body>
+</html>
