@@ -306,9 +306,9 @@ body.nav-open .nav-panel {
 .hero-shell {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
   min-height: min(80vh, 760px);
 }
 
@@ -353,8 +353,8 @@ body.nav-open .nav-panel {
   font-size: var(--step-hero);
   font-weight: 600;
   letter-spacing: -0.045em;
-  line-height: 0.93;
-  max-width: 15ch;
+  line-height: 0.96;
+  max-width: none;
 }
 
 .hero-title em {
@@ -420,9 +420,13 @@ body.nav-open .nav-panel {
 
 .hero-visual {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
   min-height: clamp(280px, 36vw, 440px);
+  padding-bottom: 1rem;
 }
 
 /* Slow aurora wash behind the hero; the drift lives in motion.css */
@@ -521,17 +525,18 @@ body.nav-open .nav-panel {
 }
 
 .hero-coord {
-  position: absolute;
-  left: 50%;
-  bottom: 0.25rem;
-  transform: translateX(-50%);
-  margin: 0;
+  position: relative;
+  z-index: 3;
+  width: clamp(230px, 26vw, 330px);
+  text-align: center;
+  margin: 6.25rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.625rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-dim);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   opacity: 0.85;
 }
 
@@ -683,12 +688,14 @@ body.nav-open .nav-panel {
   }
 
   .hero-visual {
+    align-items: center;
     min-height: 0;
     padding-block: clamp(0.5rem, 3vw, 1.5rem);
     order: 2;
   }
 
-  .hero-portrait {
+  .hero-portrait,
+  .hero-coord {
     width: clamp(240px, 34vw, 300px);
   }
 

@@ -82,18 +82,17 @@ inside the HTML. The only raster asset on the site is the hero portrait.
 
 `assets/js/hero-scene.js` builds the hero bust in code from
 `assets/img/portrait.webp`. The cut-out's alpha channel is blurred into a smooth
-depth field (with a light luminance term so features sink slightly), that field
-displaces a dense mesh, and the result is lit by a warm key light plus mint and
-periwinkle rims — so the head is a sculpted object, not a flat photo. A solid
-dark core behind it gives the head real volume, and the photograph fades into
-that core as it turns past profile, so the bust stays solid through a full
-revolution instead of thinning to a card. A mint orbit ring, a dashed
-periwinkle ring with nodes, drifting dust and a soft bloom sit around it. It is
-loaded lazily after first paint.
+depth field (with a light luminance term so features sit subtly inside the
+surface), that field displaces a dense mesh, and the result is lit by a warm key
+light plus mint and periwinkle rims. A mint orbit ring, a dashed periwinkle ring
+with nodes, drifting dust and a soft bloom sit around it. It is loaded lazily
+after first paint.
 
-- **Pointer / touch:** a sweep across the screen width turns the bust one full
-  revolution, with easing, so it can be turned all the way round.
-- **Idle:** a slow drift keeps it alive when nobody is interacting.
+- **Pointer / touch:** a sweep across the screen width smoothly turns the bust
+  within a natural sculptural arc (`±0.64 rad`) with easing, while the readout
+  under the portrait updates live (`YAW / PITCH`).
+- **Idle:** shows the Addis Ababa coordinates (`9.0192° N / 38.7525° E`) and a
+  slow drift keeps the portrait alive when nobody is interacting.
 - **Scroll:** a small tilt as the hero moves up the page.
 - **Off screen:** the render loop is stopped by an `IntersectionObserver` and on
   tab blur.

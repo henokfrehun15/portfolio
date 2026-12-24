@@ -12,6 +12,8 @@ import * as THREE from "../vendor/three.module.min.js";
 
 const canvas = document.querySelector("#signal-canvas");
 const host = canvas ? canvas.closest(".hero-visual") : null;
+const coordEl = host ? host.querySelector(".hero-coord") : null;
+const baseCoordText = coordEl ? coordEl.textContent : "";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const isSmall = () => window.matchMedia("(max-width: 760px)").matches;
@@ -146,7 +148,7 @@ if (canvas && host && hasWebGL()) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  camera.position.set(0, 0, 6.2);
+  camera.position.set(0, 0, 4.9);
 
   const bust = new THREE.Group();
   scene.add(bust);
@@ -209,7 +211,7 @@ if (canvas && host && hasWebGL()) {
       blending: THREE.AdditiveBlending,
     })
   );
-  halo.scale.set(3.4, 3.4, 1);
+  halo.scale.set(2.9, 2.9, 1);
   halo.position.z = -1.3;
   scene.add(halo);
 
@@ -355,6 +357,18 @@ if (canvas && host && hasWebGL()) {
   let frame = 0;
   let visible = true;
   let scrollTilt = 0;
+  let lastCoord = baseCoordText;
+
+  function updateCoord() {
+    if (!coordEl) return;
+    const next = interacted
+      ? `YAW ${THREE.MathUtils.radToDeg(bust.rotation.y) >= 0 ? "+" : ""}${THREE.MathUtils.radToDeg(bust.rotation.y).toFixed(1)}° / PITCH ${THREE.MathUtils.radToDeg(bust.rotation.x) >= 0 ? "+" : ""}${THREE.MathUtils.radToDeg(bust.rotation.x).toFixed(1)}°`
+      : baseCoordText;
+    if (next !== lastCoord) {
+      lastCoord = next;
+      coordEl.textContent = next;
+    }
+  }
 
   function draw(delta) {
     const t = clock.elapsedTime;
@@ -397,6 +411,7 @@ if (canvas && host && hasWebGL()) {
     mintRim.intensity = 1.45 + Math.sin(t * 0.9) * 0.3;
     periRim.intensity = 0.95 + Math.cos(t * 0.7) * 0.25;
 
+    updateCoord();
     renderer.render(scene, camera);
   }
 
