@@ -84,13 +84,15 @@ inside the HTML. The only raster asset on the site is the hero portrait.
 `assets/img/portrait.webp`. The cut-out's alpha channel is blurred into a smooth
 depth field (with a light luminance term so features sink slightly), that field
 displaces a dense mesh, and the result is lit by a warm key light plus mint and
-periwinkle rims — so the head is a sculpted object, not a flat photo. A dark copy
-a little behind it gives the silhouette thickness. A mint orbit ring, a dashed
+periwinkle rims — so the head is a sculpted object, not a flat photo. A solid
+dark core behind it gives the head real volume, and the photograph fades into
+that core as it turns past profile, so the bust stays solid through a full
+revolution instead of thinning to a card. A mint orbit ring, a dashed
 periwinkle ring with nodes, drifting dust and a soft bloom sit around it. It is
 loaded lazily after first paint.
 
-- **Pointer / touch:** the bust turns towards the cursor and finger with easing,
-  measured from the centre of the bust so it reads as the object following you.
+- **Pointer / touch:** a sweep across the screen width turns the bust one full
+  revolution, with easing, so it can be turned all the way round.
 - **Idle:** a slow drift keeps it alive when nobody is interacting.
 - **Scroll:** a small tilt as the hero moves up the page.
 - **Off screen:** the render loop is stopped by an `IntersectionObserver` and on

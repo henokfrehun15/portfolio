@@ -113,6 +113,21 @@ function reliefGeometry(depth, size, segments, width, height, amplitude) {
 
   position.needsUpdate = true;
   geometry.computeVertexNormals();
+
+  /* Shade the steep walls of the relief dark. Without this the photograph
+     smears into vertical streaks when the bust turns past profile; with it
+     the silhouette stays carved and solid through the whole revolution. */
+  const normal = geometry.attributes.normal;
+  const colors = new Float32Array(position.count * 3);
+  for (let i = 0; i < position.count; i += 1) {
+    const facing = clamp(normal.getZ(i), 0, 1);
+    const shade = 0.22 + Math.pow(facing, 0.5) * 0.78;
+    colors[i * 3] = shade;
+    colors[i * 3 + 1] = shade;
+    colors[i * 3 + 2] = shade;
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
   return geometry;
 }
 
@@ -135,6 +150,13 @@ if (canvas && host && hasWebGL()) {
 
   const bust = new THREE.Group();
   scene.add(bust);
+
+  /* The pivot sits in the middle of the head's volume rather than on the
+     face plane, so the solid core turns with the face instead of swinging
+     away from it at profile. */
+  const head = new THREE.Group();
+  head.position.z = 0.3;
+  bust.add(head);
 
   /* Lighting: soft fill so the photograph stays legible, a warm-white key
      from the upper left, and two coloured rims that trace the silhouette. */
@@ -266,6 +288,7 @@ if (canvas && host && hasWebGL()) {
 
   /* Layout --------------------------------------------------------------- */
   let ready = false;
+  let faceMesh = null;
 
   function resize() {
     const width = host.clientWidth;
@@ -285,17 +308,19 @@ if (canvas && host && hasWebGL()) {
   }
 
   /* Pointer and touch input ----------------------------------------------
-     The turn is measured from the centre of the bust, so it reads as the
-     object following the cursor rather than as a viewport-wide slide. */
+     A sweep across the viewport width drives one full revolution, so the
+     bust can be turned all the way round instead of only nudging at the
+     edges. Pitch stays shallow to keep the face readable. */
+  const TURN = Math.PI;
   const aim = { yaw: 0, pitch: 0 };
   const turn = { yaw: 0, pitch: 0 };
   let interacted = false;
 
   function aimAt(clientX, clientY) {
     const rect = host.getBoundingClientRect();
-    const halfW = Math.max(window.innerWidth * 0.5, 1);
     const halfH = Math.max(window.innerHeight * 0.5, 1);
-    aim.yaw = clamp((clientX - (rect.left + rect.width / 2)) / halfW, -1, 1) * 0.62;
+    const across = (clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+    aim.yaw = clamp(across, -1, 1) * TURN;
     aim.pitch = clamp((clientY - (rect.top + rect.height / 2)) / halfH, -1, 1) * 0.16;
     interacted = true;
   }
@@ -333,7 +358,7 @@ if (canvas && host && hasWebGL()) {
 
   function draw(delta) {
     const t = clock.elapsedTime;
-    const ease = Math.min(delta * 3.4, 1);
+    const ease = Math.min(delta * 4.6, 1);
 
     const hero = host.closest(".hero");
     scrollTilt = clamp(window.scrollY / (hero ? hero.offsetHeight || 1 : 1), 0, 1);
@@ -349,6 +374,15 @@ if (canvas && host && hasWebGL()) {
 
     bust.rotation.y = turn.yaw + scrollTilt * 0.3 - intro * 0.7;
     bust.rotation.x = turn.pitch;
+
+    /* The photograph is a flat relief, so its edge frays once it is seen
+       from the side. Fade it into the solid dark head as it turns away and
+       back in as it comes round, keeping every angle clean. */
+    if (faceMesh) {
+      const facing = Math.abs(Math.cos(bust.rotation.y));
+      faceMesh.material.opacity = THREE.MathUtils.smoothstep(facing, 0.24, 0.66);
+      faceMesh.visible = faceMesh.material.opacity > 0.02;
+    }
     bust.position.y = Math.sin(t * 0.6) * 0.02;
     bust.position.z = Math.sin(t * 0.42) * 0.04;
 
@@ -368,6 +402,10 @@ if (canvas && host && hasWebGL()) {
   function drawStatic() {
     bust.rotation.set(-0.04, 0.26, 0);
     bust.position.set(0, 0, 0);
+    if (faceMesh) {
+      faceMesh.material.opacity = 1;
+      faceMesh.visible = true;
+    }
     renderer.render(scene, camera);
   }
 
@@ -395,6 +433,10 @@ if (canvas && host && hasWebGL()) {
     (texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      /* Mipmaps blur the cut-out's alpha at grazing angles, which punches
+         holes in the silhouette as the bust turns. Keep the alpha crisp. */
+      texture.generateMipmaps = false;
+      texture.minFilter = THREE.LinearFilter;
 
       const fieldSize = small ? 160 : 256;
       const depth = depthField(texture.image, fieldSize);
@@ -412,28 +454,29 @@ if (canvas && host && hasWebGL()) {
         new THREE.MeshStandardMaterial({
           map: texture,
           transparent: true,
-          alphaTest: 0.34,
+          alphaTest: 0.2,
           roughness: 0.6,
           metalness: 0.06,
+          vertexColors: true,
         })
       );
-      bust.add(face);
+      head.add(face);
+      faceMesh = face;
 
-      /* A dark copy a few units behind gives the silhouette real thickness,
-         so the profile does not read as paper when it turns. */
-      const shell = new THREE.Mesh(
-        geometry,
-        new THREE.MeshStandardMaterial({
-          map: texture,
-          color: 0x0b1826,
-          transparent: true,
-          alphaTest: 0.34,
-          roughness: 1,
-          metalness: 0,
-        })
+      /* A solid dark core fills the head. The photograph on its own is a
+         shell, so without this the background shows straight through it at
+         profile; the core is also what carries the silhouette once the
+         portrait has turned away. */
+      const coreGeometry = new THREE.SphereGeometry(1, small ? 24 : 48, small ? 18 : 32);
+      coreGeometry.scale(0.6, 0.74, 0.46);
+      const core = new THREE.Mesh(
+        coreGeometry,
+        new THREE.MeshStandardMaterial({ color: 0x101f2e, roughness: 0.95, metalness: 0.05 })
       );
-      shell.position.z = -0.1;
-      bust.add(shell);
+      /* Kept a little behind the face's own plane: any closer and the two
+         surfaces fight at the silhouette as the bust turns. */
+      core.position.set(0, 0.02, -0.58);
+      head.add(core);
 
       ready = true;
       host.classList.add("has-webgl");
