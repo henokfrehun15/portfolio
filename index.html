@@ -9,8 +9,8 @@
       content="Henok Frehun Tsige is an Agentic AI Engineer at the Ethiopian Artificial Intelligence Institute, building retrieval-augmented systems, agent workflows and offline computer-vision apps in Addis Ababa."
     />
     <meta name="author" content="Henok Frehun Tsige" />
-    <meta name="theme-color" content="#F4F1E8" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#05080F" />
+    <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_ET" />
@@ -35,7 +35,7 @@
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317212B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23F4F1E8' text-anchor='middle'%3EHF%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080F'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%235CE8D2' text-anchor='middle'%3EHF%3C/text%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -180,17 +180,20 @@
             </dl>
           </div>
 
-          <div class="hero-visual" aria-hidden="true">
-            <canvas id="signal-canvas"></canvas>
-            <div class="hero-fallback">
-              <div class="orbit-stack">
-                <span class="ring"></span>
-                <span class="ring"></span>
-                <span class="ring"></span>
-                <span class="ring"></span>
-              </div>
+          <div class="hero-visual">
+            <div class="hero-portrait">
+              <span class="ring ring--orbit" aria-hidden="true"></span>
+              <span class="ring ring--dashed" aria-hidden="true"></span>
+              <canvas id="signal-canvas" aria-hidden="true"></canvas>
+              <img
+                class="hero-portrait-fallback"
+                src="assets/img/portrait.webp"
+                alt="Portrait of Henok Frehun Tsige"
+                width="720"
+                height="720"
+              />
             </div>
-            <p class="hero-coord">9.0192° N / 38.7525° E</p>
+            <p class="hero-coord" aria-hidden="true">9.0192° N / 38.7525° E</p>
           </div>
         </div>
       </section>

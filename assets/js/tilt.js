@@ -1,7 +1,8 @@
 /* ==========================================================================
-   SIGNAL / STRUCTURE — project card tilt
-   Small physical response to the pointer (max 4deg). Disabled for touch
-   devices and for visitors who prefer reduced motion.
+   SIGNAL / STRUCTURE — project card tilt + spotlight
+   Small physical response to the pointer (max 4deg) and a soft glow that
+   follows the cursor across the row. Disabled for touch devices and for
+   visitors who prefer reduced motion.
    ========================================================================== */
 
 const MAX_TILT = 4;
@@ -38,6 +39,9 @@ export function initTilt() {
         frameId = requestAnimationFrame(() => {
           frame.style.setProperty("--tilt-y", `${(x * MAX_TILT * 2).toFixed(2)}deg`);
           frame.style.setProperty("--tilt-x", `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
+          /* Spotlight position for the row glow */
+          card.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
         });
       },
       { passive: true }

@@ -13,6 +13,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  background-color: var(--paper);
 }
 
 body {
@@ -20,12 +21,14 @@ body {
   min-height: 100%;
   background-color: var(--paper);
   background-image: radial-gradient(
-      120% 80% at 78% -10%,
-      rgba(36, 87, 214, 0.09) 0%,
-      rgba(244, 241, 232, 0) 58%
+      58% 42% at 86% -8%,
+      rgba(92, 232, 210, 0.16) 0%,
+      rgba(5, 8, 15, 0) 62%
     ),
-    radial-gradient(80% 60% at 8% 4%, rgba(200, 217, 165, 0.28) 0%, rgba(244, 241, 232, 0) 60%);
+    radial-gradient(46% 36% at 2% 0%, rgba(169, 184, 255, 0.14) 0%, rgba(5, 8, 15, 0) 60%),
+    radial-gradient(70% 45% at 50% 108%, rgba(92, 232, 210, 0.07) 0%, rgba(5, 8, 15, 0) 70%);
   background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-body);
@@ -85,7 +88,7 @@ button {
 
 ::selection {
   background: var(--cobalt);
-  color: var(--cloud);
+  color: #04120f;
 }
 
 /* Focus ------------------------------------------------------------------ */
@@ -93,12 +96,7 @@ button {
 :focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.on-dark :focus-visible,
-.site-footer :focus-visible {
-  outline-color: var(--pistachio);
+  border-radius: 4px;
 }
 
 /* Shared primitives ------------------------------------------------------ */
@@ -111,16 +109,19 @@ button {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--step-small);
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
 }
 
 .eyebrow .mark {
-  color: var(--vermilion);
+  color: var(--cobalt);
 }
 
 .lead {
@@ -171,11 +172,12 @@ button {
   left: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1.1rem;
-  background: var(--ink);
-  color: var(--cloud);
+  background: var(--cobalt);
+  color: #04120f;
   font-size: 0.95rem;
+  font-weight: 500;
   text-decoration: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   transform: translateY(-160%);
   transition: transform var(--dur-fast) var(--ease-out);
 }

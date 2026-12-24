@@ -323,7 +323,7 @@ if (form instanceof HTMLFormElement) {
 /* Card tilt --------------------------------------------------------------- */
 initTilt();
 
-/* Hero instrument: loaded after first paint to keep the page fast -------- */
+/* Hero portrait: loaded after first paint to keep the page fast ---------- */
 const heroHost = document.querySelector(".hero-visual");
 
 if (heroHost) {

@@ -1,29 +1,40 @@
 /* ==========================================================================
    SIGNAL / STRUCTURE — design tokens
-   Palette, type scale and spacing for the whole site.
+   Deep-field palette, editorial type scale, spacing and motion.
    ========================================================================== */
 
 :root {
-  /* Colour ---------------------------------------------------------------- */
-  --paper: #f4f1e8;
-  --paper-deep: #eae4d5;
-  --cloud: #ffffff;
-  --ink: #17212b;
-  --ink-soft: #41505f;
-  --ink-line: rgba(23, 33, 43, 0.14);
-  --ink-line-strong: rgba(23, 33, 43, 0.3);
-  --cobalt: #2457d6;
-  --cobalt-deep: #1b3fa0;
-  --vermilion: #e95335;
-  --pistachio: #c8d9a5;
+  /* Surfaces -------------------------------------------------------------- */
+  --paper: #05080f;
+  --paper-deep: #03060b;
+  --surface: #0a111b;
+  --surface-2: #0e1724;
+  --surface-3: #14202f;
+  --cloud: #f1f5fb; /* light specimen plates: project diagrams, case studies */
+  --specimen-soft: #586a80;
+
+  /* Ink ------------------------------------------------------------------- */
+  --ink: #e9f0fa;
+  --ink-soft: #9dadc4;
+  --ink-dim: #74869c;
+  --ink-line: rgba(233, 240, 250, 0.1);
+  --ink-line-strong: rgba(233, 240, 250, 0.24);
+
+  /* Accents --------------------------------------------------------------- */
+  --cobalt: #5ce8d2; /* signal mint — primary accent */
+  --cobalt-deep: #2fc7b1;
+  --vermilion: #ff7a5c; /* warm marker, used sparingly */
+  --pistachio: #a9b8ff; /* periwinkle depth accent */
+  --glow: rgba(92, 232, 210, 0.32);
+  --glow-soft: rgba(92, 232, 210, 0.1);
 
   /* Type ------------------------------------------------------------------ */
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --step-hero: clamp(2.6rem, 6.9vw, 6.5rem);
-  --step-h2: clamp(1.95rem, 4.4vw, 3.5rem);
+  --step-hero: clamp(2.75rem, 7.2vw, 7rem);
+  --step-h2: clamp(2rem, 4.4vw, 3.6rem);
   --step-h3: clamp(1.25rem, 1.7vw, 1.6rem);
   --step-lead: clamp(1.0625rem, 1.3vw, 1.375rem);
   --step-body: 1.0625rem;
@@ -40,7 +51,8 @@
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --max-width: 1440px;
-  --radius: 3px;
+  --radius: 14px;
+  --radius-sm: 10px;
   --header-h: 4.5rem;
 
   /* Motion ---------------------------------------------------------------- */

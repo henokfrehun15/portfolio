@@ -21,7 +21,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 0.15rem;
@@ -30,8 +30,8 @@
 }
 
 .case-back:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink-line-strong);
+  color: var(--cobalt);
+  border-bottom-color: var(--cobalt);
 }
 
 .case-back svg {
@@ -70,11 +70,12 @@
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
 }
 
 .case-meta dd {
   font-size: 0.9375rem;
+  color: var(--ink);
 }
 
 .case-layout {
@@ -99,7 +100,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--ink-line);
   margin-bottom: 0.25rem;
@@ -139,7 +140,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--vermilion);
+  color: var(--cobalt);
 }
 
 .case-chapter p {
@@ -172,6 +173,7 @@
   width: 0.6rem;
   height: 1px;
   background: var(--cobalt);
+  box-shadow: 0 0 8px var(--glow);
 }
 
 .case-list strong {
@@ -186,9 +188,10 @@
   gap: 0.9rem;
   padding: clamp(1rem, 2.4vw, 1.75rem);
   background: var(--cloud);
-  border: 1px solid var(--ink-line);
+  border: 1px solid rgba(233, 240, 250, 0.16);
   border-radius: var(--radius);
-  box-shadow: 0 26px 60px -52px rgba(23, 33, 43, 0.6);
+  box-shadow: 0 30px 70px -48px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
 .artifact figcaption {
@@ -197,12 +200,12 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--ink-line);
+  border-top: 1px solid rgba(23, 33, 43, 0.14);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--specimen-soft);
 }
 
 .artifact svg {
@@ -233,7 +236,7 @@
   display: grid;
   gap: 0.25rem;
   padding: 1.1rem 1.25rem;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .metrics .value {
@@ -241,6 +244,7 @@
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.03em;
+  color: var(--cobalt);
 }
 
 .metrics .label {
@@ -248,7 +252,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
 }
 
 /* Stack chips ------------------------------------------------------------ */
@@ -261,11 +265,12 @@
 
 .stack-row li {
   padding: 0.3rem 0.65rem;
-  border: 1px solid var(--ink-line-strong);
+  border: 1px solid var(--ink-line);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--ink);
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 /* Next project ----------------------------------------------------------- */
@@ -303,7 +308,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
 }
 
 .case-cta {
@@ -314,9 +319,11 @@
   gap: 1rem;
   margin-block: clamp(2rem, 4vw, 3rem);
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--ink);
-  color: var(--paper);
+  background: rgba(92, 232, 210, 0.07);
+  border: 1px solid rgba(92, 232, 210, 0.32);
   border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: 0 0 70px -34px rgba(92, 232, 210, 0.6);
 }
 
 .case-cta p {
@@ -377,7 +384,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
 }
 
 .data-table th,
@@ -393,7 +400,7 @@
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-dim);
   border-bottom-color: var(--ink-line-strong);
 }
 

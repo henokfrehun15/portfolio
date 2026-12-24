@@ -1,9 +1,15 @@
 # SIGNAL / STRUCTURE — Henok Frehun Tsige
 
-A hand-built portfolio site: editorial layout, a code-built Three.js instrument
-in the hero, tilt-responsive project cards, scroll reveals and full case studies.
-No build step, no framework, no dependencies except Three.js, which is vendored
-locally in `assets/vendor/`.
+A hand-built portfolio site: a deep-field, signal-lit layout with a 3D portrait
+bust in the hero, light blueprint plates for the project diagrams, tilt- and
+spotlight-responsive cards, scroll reveals and full case studies. No build step,
+no framework, no dependencies except Three.js, which is vendored locally in
+`assets/vendor/`.
+
+The visual idea: precision engineering on a dark field. Near-black surfaces, a
+faint measurement grid, hairline borders, and one electric mint accent (with a
+periwinkle depth accent and a rare coral marker). Diagrams stay on bright
+specimen plates so they read like printed schematics against the dark page.
 
 ## Structure
 
@@ -21,8 +27,9 @@ assets/
   css/components.css        Buttons, project cards, skills, timeline, contact
   css/work.css              Case study pages
   js/main.js                Nav, progress, reveals, parallax, form, copy-email
-  js/hero-scene.js          Three.js hero instrument
-  js/tilt.js                Project card tilt
+  js/hero-scene.js          Three.js 3D portrait bust
+  js/tilt.js                Project card tilt + pointer spotlight
+  img/portrait.webp         Cut-out portrait used by the hero (65 KB)
   vendor/three.module.min.js  Three.js r160 (local, no CDN)
 ```
 
@@ -60,25 +67,34 @@ whole card is clickable because the title link is stretched over it
 copying a card, changing the text, and pointing the link at a new file in `work/`.
 
 The project "artwork" is inline SVG, not images — every diagram is editable text
-inside the HTML, so there are no image assets to replace or optimise.
+inside the HTML. The only raster asset on the site is the hero portrait.
 
-## The 3D scene
+## The 3D portrait
 
-`assets/js/hero-scene.js` builds the hero instrument in code: a flat-shaded
-icosahedron core, three orbital rings with nodes, and two thin signal routes.
-It is loaded lazily after first paint.
+`assets/js/hero-scene.js` builds the hero bust in code from
+`assets/img/portrait.webp`: the cut-out portrait is repeated through seven depth
+layers, the rear ones tinted into the dark field, so the head reads as a solid
+object as it turns. A mint orbit ring, a dashed periwinkle ring with nodes and a
+soft bloom sit behind it. It is loaded lazily after first paint.
 
-- **Pointer / touch:** rotation follows the cursor with easing and inertia.
-- **Scroll:** a small tilt and camera pull as the page moves.
+- **Pointer / touch:** the bust turns towards the cursor and finger with easing.
+- **Idle:** a slow drift keeps it alive when nobody is interacting.
+- **Scroll:** a small tilt as the hero moves up the page.
 - **Off screen:** the render loop is stopped by an `IntersectionObserver` and on
   tab blur.
-- **Phones (≤ 760px):** fewer ring segments and nodes, pixel ratio capped at 1.6.
+- **Phones (≤ 760px):** four depth layers instead of seven, pixel ratio capped
+  at 1.6.
 - **Reduced motion:** one static frame, no loop, no pointer response.
-- **No WebGL:** the scene never initialises and the CSS orbit composition in
-  `.hero-fallback` stays visible.
+- **No WebGL:** the scene never initialises and the CSS portrait in
+  `.hero-portrait-fallback` stays visible.
 
-To restyle it, edit the colours and geometry in `hero-scene.js` — the values are
-plain hex numbers matching the palette tokens.
+### Replacing the portrait
+
+Any square, transparent image works. Keep the head and shoulders centred, cut the
+background out, export at 720×720 WebP and overwrite `assets/img/portrait.webp`;
+the `<img>` in `index.html` and the texture in `hero-scene.js` both point at that
+file. The rear depth layers are tinted in `buildBust()` and the orbit colours are
+plain hex values matching the palette tokens.
 
 ## Accessibility
 
@@ -88,8 +104,8 @@ plain hex numbers matching the palette tokens.
   `aria-hidden`.
 - `prefers-reduced-motion` disables the hero loop, card tilt, parallax and
   reveal animations.
-- Body text uses ink-on-paper pairs at 4.5:1 or better; vermilion is reserved
-  for large labels, rules and markers.
+- Body text uses light-on-dark pairs at 4.5:1 or better; the mint accent is
+  reserved for links, labels and markers, and the coral marker is decorative.
 
 ## Deploy for free
 
