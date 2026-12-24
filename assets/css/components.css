@@ -355,6 +355,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 22rem;
   border: 1px solid var(--ink-line);
   border-radius: var(--radius);
@@ -377,7 +380,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
 }
 
@@ -535,10 +538,12 @@
   z-index: 2;
   margin: 0.65rem 1rem 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: var(--ink-dim);
+  overflow-wrap: anywhere;
 }
 
 .how-list {
@@ -1277,7 +1282,8 @@
 
   .about-figure {
     order: -1;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
+    min-height: 0;
   }
 
   .contact-grid {

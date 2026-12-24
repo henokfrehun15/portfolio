@@ -717,6 +717,10 @@ body.nav-open .nav-panel {
     display: none;
   }
 
+  .header-actions .btn {
+    display: none;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -740,11 +744,23 @@ body.nav-open .nav-panel {
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
+  .hero .eyebrow {
+    font-size: 0.625rem;
+    letter-spacing: 0.09em;
+    padding: 0.4rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  .hero-visual {
+    margin-top: 1.5rem;
+    padding-block: 2.25rem 1.5rem;
   }
 
   .hero-portrait {
-    width: clamp(180px, 52vw, 230px);
+    width: clamp(190px, 54vw, 240px);
   }
 
   .hero-meta {
