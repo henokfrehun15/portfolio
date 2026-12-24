@@ -22,7 +22,7 @@ project's colour. The accents live in `assets/css/projects.css`.
 index.html                  Home: hero, about, skills, work, contact
 work/
   multilingual-ocr.html     Case study 01 — Amharic & Awngi offline OCR
-  agentic-rag.html          Case study 02 — EAII retrieval + agents
+  agentic-rag.html          Case study 02 — Agentic RAG retrieval + agents
   bethel-perfume-mart.html  Case study 03 — live storefront and admin
   react-agent.html          Case study 04 — ReAct agent + evals
 assets/

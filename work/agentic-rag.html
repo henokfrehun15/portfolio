@@ -6,7 +6,7 @@
     <title>Agentic RAG for organisational documents — case study · Henok Frehun Tsige</title>
     <meta
       name="description"
-      content="Case study: a retrieval-augmented system at the Ethiopian Artificial Intelligence Institute — document ingestion, Elasticsearch retrieval, agentic workflows and a React interface."
+      content="Case study: an end-to-end retrieval-augmented system for organisational documents — document ingestion, Elasticsearch retrieval, agentic workflows and a React interface."
     />
     <meta name="theme-color" content="#05080F" />
     <meta name="color-scheme" content="dark" />
@@ -40,7 +40,6 @@
         <a class="brand" href="../index.html#top">
           <span class="monogram" aria-hidden="true">HF</span>
           <span>Henok Frehun</span>
-          <span class="brand-role">Signal / Structure</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="../index.html#about">About</a>
@@ -84,7 +83,7 @@
             </svg>
             All work
           </a>
-          <p class="eyebrow"><span class="mark">Case study 02</span> · EAII · 2026</p>
+          <p class="eyebrow"><span class="mark">Case study 02</span> · RAG &amp; Agents · 2026</p>
           <h1 class="case-title">Agentic RAG for organisational documents</h1>
           <p class="case-standfirst">
             Institutional knowledge is spread across documents nobody can search
@@ -102,7 +101,7 @@
                                 </marker>
                               </defs>
                               <rect width="480" height="300" fill="url(#rag-dots)" />
-                              <text x="30" y="34" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6" fill="#7f93a8">EAII · ORGANISATIONAL DOCUMENTS</text>
+                              <text x="30" y="34" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6" fill="#7f93a8">AGENTIC RAG · ORGANISATIONAL DOCUMENTS</text>
                               <g fill="none" stroke="#5ce8d2" stroke-opacity="0.45">
                                 <rect x="30" y="118" width="88" height="66" rx="6" fill="#5ce8d2" fill-opacity="0.06" />
                                 <rect x="136" y="118" width="88" height="66" rx="6" fill="#5ce8d2" fill-opacity="0.06" />
@@ -153,8 +152,8 @@
               <dd>Aug 2026 — present</dd>
             </div>
             <div>
-              <dt>Organisation</dt>
-              <dd>Ethiopian AI Institute</dd>
+              <dt>Type</dt>
+              <dd>End-to-end RAG System</dd>
             </div>
             <div>
               <dt>Core stack</dt>
@@ -184,8 +183,7 @@
               <p class="chapter-label">01 — Overview</p>
               <h2>Answers, not pages.</h2>
               <p>
-                At the Ethiopian Artificial Intelligence Institute I built an
-                end-to-end retrieval-augmented generation system over
+                I built an end-to-end retrieval-augmented generation system over
                 organisational documents. It covers the whole path: ingesting
                 documents, chunking them, indexing them in Elasticsearch,
                 retrieving the relevant passages, and letting an agent reason over
@@ -194,7 +192,7 @@
               <p>
                 The interface is a React/Vite application, and the services are
                 containerised with Docker so the same stack runs on a laptop and
-                on institute hardware.
+                on target hardware.
               </p>
               <div class="metrics">
                 <div>
@@ -347,7 +345,7 @@
                 <li>
                   <strong>Docker from the first week.</strong> Model and index
                   versions drift fast. One container definition meant the
-                  environment on my machine and the one on institute hardware
+                  environment on my machine and the deployment environment
                   stopped diverging.
                 </li>
                 <li>
@@ -362,7 +360,7 @@
               <p class="chapter-label">05 — Outcome</p>
               <h2>A working system, end to end.</h2>
               <p>
-                The institute now has a single path from a pile of documents to a
+                The system provides a single path from a pile of documents to a
                 context-aware answer: ingestion and indexing run as a pipeline,
                 agentic workflows handle multi-step tasks, and the React interface
                 is what people actually use. Everything runs in Docker, so the

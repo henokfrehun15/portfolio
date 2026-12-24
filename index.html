@@ -97,7 +97,6 @@
         <a class="brand" href="#top">
           <span class="monogram" aria-hidden="true">HF</span>
           <span>Henok Frehun</span>
-          <span class="brand-role">Signal / Structure</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -218,12 +217,109 @@
           </div>
 
           <div class="about-grid">
-            <div class="about-figure reveal" role="img" aria-label="Four blocks at different depths, one per skill cluster: models, retrieval, interface and deployment.">
-              <span class="module m1" data-depth="1.1"></span>
-              <span class="module m2" data-depth="-0.7"></span>
-              <span class="module m3" data-depth="0.5"></span>
-              <span class="module m4" data-depth="-1.3"></span>
-              <p class="figcaption">Four layers — models, retrieval, interface, deployment</p>
+            <div class="about-figure reveal" aria-label="Interactive AI system architecture: ingest, index, retrieve, agent reasoning with re-query loop, and cited output.">
+              <svg class="pipeline-svg" viewBox="0 0 420 318" fill="none" role="group" aria-label="Pipeline diagram. Focus or hover each step for details.">
+                <!-- Connector paths -->
+                <path class="pipe-track" d="M 140 90 H 158" />
+                <path class="pipe-track" d="M 262 90 H 280" />
+                <path class="pipe-track" d="M 332 118 V 196 H 268" />
+                <path class="pipe-track" d="M 152 196 H 105 V 234" />
+                <path class="pipe-track pipe-track--loop" d="M 248 168 V 142 H 300 V 118" />
+
+                <!-- Moving signal pulses -->
+                <path class="pipe-flow" d="M 88 90 H 332 V 196 H 105 V 262" />
+                <path class="pipe-flow pipe-flow--loop" d="M 248 168 V 142 H 300 V 118" />
+
+                <!-- Nodes -->
+                <g
+                  class="pipe-node pipe-node--mint"
+                  transform="translate(36, 62)"
+                  tabindex="0"
+                  role="button"
+                  data-pipe-title="01 · Ingest — Docs &amp; OCR"
+                  data-pipe-desc="Extracts text from PDFs, scans, and Amharic/Awngi images (including offline OCR), then splits it into clean, structured chunks."
+                  data-pipe-color="#5ce8d2"
+                >
+                  <rect width="104" height="56" rx="8" />
+                  <circle class="pipe-dot" cx="16" cy="20" r="3.5" />
+                  <text x="27" y="24" class="pipe-kicker">01 · INGEST</text>
+                  <text x="16" y="42" class="pipe-label">Docs &amp; OCR</text>
+                </g>
+
+                <g
+                  class="pipe-node pipe-node--peri"
+                  transform="translate(158, 62)"
+                  tabindex="0"
+                  role="button"
+                  data-pipe-title="02 · Index — Embed &amp; Store"
+                  data-pipe-desc="Converts chunks into vector embeddings and stores them with source metadata so relevant passages can be searched quickly."
+                  data-pipe-color="#a9b8ff"
+                >
+                  <rect width="104" height="56" rx="8" />
+                  <circle class="pipe-dot" cx="16" cy="20" r="3.5" />
+                  <text x="27" y="24" class="pipe-kicker">02 · INDEX</text>
+                  <text x="16" y="42" class="pipe-label">Embed &amp; Store</text>
+                </g>
+
+                <g
+                  class="pipe-node pipe-node--amber"
+                  transform="translate(280, 62)"
+                  tabindex="0"
+                  role="button"
+                  data-pipe-title="03 · Retrieve — Search &amp; Rank"
+                  data-pipe-desc="Matches the user's question against the index using hybrid search and reranks the top passages while keeping citations intact."
+                  data-pipe-color="#f5b971"
+                >
+                  <rect width="104" height="56" rx="8" />
+                  <circle class="pipe-dot" cx="16" cy="20" r="3.5" />
+                  <text x="27" y="24" class="pipe-kicker">03 · RETRIEVE</text>
+                  <text x="16" y="42" class="pipe-label">Search &amp; Rank</text>
+                </g>
+
+                <g
+                  class="pipe-node pipe-node--coral"
+                  transform="translate(152, 168)"
+                  tabindex="0"
+                  role="button"
+                  data-pipe-title="04 · Reason — Agent + Tools"
+                  data-pipe-desc="Plans steps, calls tools, and loops back to Retrieve (re-query) if evidence is missing before writing the final answer."
+                  data-pipe-color="#ff7a5c"
+                >
+                  <rect width="116" height="56" rx="8" />
+                  <circle class="pipe-dot" cx="16" cy="20" r="3.5" />
+                  <text x="27" y="24" class="pipe-kicker">04 · REASON</text>
+                  <text x="16" y="42" class="pipe-label">Agent + Tools</text>
+                </g>
+
+                <g
+                  class="pipe-node pipe-node--mint"
+                  transform="translate(36, 234)"
+                  tabindex="0"
+                  role="button"
+                  data-pipe-title="05 · Ship — Cited Answer"
+                  data-pipe-desc="Delivers a grounded response with inline citations inside a fast, accessible web or mobile interface."
+                  data-pipe-color="#5ce8d2"
+                >
+                  <rect width="138" height="56" rx="8" />
+                  <circle class="pipe-dot" cx="16" cy="20" r="3.5" />
+                  <text x="27" y="24" class="pipe-kicker">05 · SHIP</text>
+                  <text x="16" y="42" class="pipe-label">Cited Answer</text>
+                </g>
+
+                <!-- Feedback label -->
+                <text x="252" y="136" class="pipe-tag">RE-QUERY</text>
+              </svg>
+
+              <div class="pipe-detail" id="pipe-detail" aria-live="polite">
+                <p class="pipe-detail-title">
+                  <span class="pipe-detail-dot" aria-hidden="true"></span>
+                  <span data-pipe-out-title>Interactive pipeline</span>
+                </p>
+                <p class="pipe-detail-desc" data-pipe-out-desc>
+                  Hover or focus any step above to see what happens at that stage.
+                </p>
+              </div>
+              <p class="figcaption">Architecture — ingest, index, retrieve, agent loop, answer</p>
             </div>
 
             <div class="reveal">
@@ -377,7 +473,7 @@
                 <li>Prompt engineering</li>
               </ul>
               <a class="skill-link" href="work/agentic-rag.html">
-                See it in the EAII system
+                See it in the Agentic RAG system
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -487,7 +583,7 @@
                       </marker>
                     </defs>
                     <rect width="480" height="300" fill="url(#rag-dots)" />
-                    <text x="30" y="34" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6" fill="#7f93a8">EAII · ORGANISATIONAL DOCUMENTS</text>
+                    <text x="30" y="34" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6" fill="#7f93a8">AGENTIC RAG · ORGANISATIONAL DOCUMENTS</text>
                     <g fill="none" stroke="#5ce8d2" stroke-opacity="0.45">
                       <rect x="30" y="118" width="88" height="66" rx="6" fill="#5ce8d2" fill-opacity="0.06" />
                       <rect x="136" y="118" width="88" height="66" rx="6" fill="#5ce8d2" fill-opacity="0.06" />
@@ -531,7 +627,7 @@
               </div>
               <div class="project-body">
                 <p class="project-kicker">
-                  <span class="dot" aria-hidden="true"></span> Production · EAII · 2026
+                  <span class="dot" aria-hidden="true"></span> Production · RAG &amp; Agents · 2026
                 </p>
                 <h3 class="project-title">
                   <a href="work/agentic-rag.html">Agentic RAG for organisational documents</a>

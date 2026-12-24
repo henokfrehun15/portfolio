@@ -93,8 +93,8 @@ function depthField(image, size) {
 
   for (let i = 0; i < depth.length; i += 1) {
     const dome = Math.pow(clamp(smooth[i] * 1.45, 0, 1), 0.78);
-    const relief = (0.5 - shade[i]) * 0.4;
-    depth[i] = Math.max(0, dome * (0.92 + relief));
+    const relief = (0.5 - shade[i]) * 0.1;
+    depth[i] = Math.max(0, dome * (0.95 + relief));
   }
 
   return depth;
@@ -146,16 +146,15 @@ if (canvas && host && hasWebGL()) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  camera.position.set(0, 0, 4.6);
+  camera.position.set(0, 0, 6.2);
 
   const bust = new THREE.Group();
   scene.add(bust);
 
-  /* The pivot sits in the middle of the head's volume rather than on the
-     face plane, so the solid core turns with the face instead of swinging
-     away from it at profile. */
+  /* Keep the pivot centered right behind the face plane so the relief mesh
+     and its dark backing core rotate together as one solid object. */
   const head = new THREE.Group();
-  head.position.z = 0.3;
+  head.position.z = 0;
   bust.add(head);
 
   /* Lighting: soft fill so the photograph stays legible, a warm-white key
@@ -190,8 +189,9 @@ if (canvas && host && hasWebGL()) {
       size / 2,
       size / 2
     );
-    gradient.addColorStop(0, "rgba(92, 232, 210, 0.5)");
-    gradient.addColorStop(0.42, "rgba(92, 232, 210, 0.11)");
+    gradient.addColorStop(0, "rgba(92, 232, 210, 0.46)");
+    gradient.addColorStop(0.38, "rgba(92, 232, 210, 0.12)");
+    gradient.addColorStop(0.82, "rgba(92, 232, 210, 0)");
     gradient.addColorStop(1, "rgba(92, 232, 210, 0)");
     context.fillStyle = gradient;
     context.fillRect(0, 0, size, size);
@@ -209,7 +209,7 @@ if (canvas && host && hasWebGL()) {
       blending: THREE.AdditiveBlending,
     })
   );
-  halo.scale.set(4.2, 4.2, 1);
+  halo.scale.set(3.4, 3.4, 1);
   halo.position.z = -1.3;
   scene.add(halo);
 
@@ -264,7 +264,7 @@ if (canvas && host && hasWebGL()) {
   const dustCount = small ? 46 : 110;
   const dustPositions = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i += 1) {
-    const radius = 1.5 + Math.random() * 1.1;
+    const radius = 1.45 + Math.random() * 0.5;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
     dustPositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
@@ -291,8 +291,8 @@ if (canvas && host && hasWebGL()) {
   let faceMesh = null;
 
   function resize() {
-    const width = host.clientWidth;
-    const height = host.clientHeight;
+    const width = canvas.clientWidth || host.clientWidth;
+    const height = canvas.clientHeight || host.clientHeight;
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -302,16 +302,16 @@ if (canvas && host && hasWebGL()) {
 
   resize();
   if ("ResizeObserver" in window) {
-    new ResizeObserver(resize).observe(host);
+    new ResizeObserver(resize).observe(canvas);
   } else {
     window.addEventListener("resize", resize);
   }
 
   /* Pointer and touch input ----------------------------------------------
-     A sweep across the viewport width drives one full revolution, so the
-     bust can be turned all the way round instead of only nudging at the
-     edges. Pitch stays shallow to keep the face readable. */
-  const TURN = Math.PI;
+     A sweep across the viewport width turns the bust smoothly within a
+     subtle sculptural arc so the portrait keeps natural proportions with
+     no smeared hair/ears or dark eye hollows. */
+  const TURN = 0.56;
   const aim = { yaw: 0, pitch: 0 };
   const turn = { yaw: 0, pitch: 0 };
   let interacted = false;
@@ -321,7 +321,7 @@ if (canvas && host && hasWebGL()) {
     const halfH = Math.max(window.innerHeight * 0.5, 1);
     const across = (clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
     aim.yaw = clamp(across, -1, 1) * TURN;
-    aim.pitch = clamp((clientY - (rect.top + rect.height / 2)) / halfH, -1, 1) * 0.16;
+    aim.pitch = clamp((clientY - (rect.top + rect.height / 2)) / halfH, -1, 1) * 0.15;
     interacted = true;
   }
 
@@ -358,30 +358,31 @@ if (canvas && host && hasWebGL()) {
 
   function draw(delta) {
     const t = clock.elapsedTime;
-    const ease = Math.min(delta * 4.6, 1);
+    const ease = Math.min(delta * 7.0, 1);
 
     const hero = host.closest(".hero");
     scrollTilt = clamp(window.scrollY / (hero ? hero.offsetHeight || 1 : 1), 0, 1);
 
     /* Idle drift keeps the bust alive before anyone touches it. */
-    const idleYaw = Math.sin(t * 0.34) * (interacted ? 0.1 : 0.28);
+    const idleYaw = Math.sin(t * 0.34) * (interacted ? 0.06 : 0.16);
     const idlePitch = Math.sin(t * 0.46) * 0.03;
 
     turn.yaw += (aim.yaw + idleYaw - turn.yaw) * ease;
     turn.pitch += (aim.pitch + idlePitch - turn.pitch) * ease;
 
-    const intro = Math.max(0, 1 - t / 1.6);
+    const intro = Math.max(0, 1 - t / 1.4);
 
-    bust.rotation.y = turn.yaw + scrollTilt * 0.3 - intro * 0.7;
+    bust.rotation.y = clamp(
+      turn.yaw + scrollTilt * 0.2 - intro * 0.32,
+      -0.64,
+      0.64
+    );
     bust.rotation.x = turn.pitch;
 
-    /* The photograph is a flat relief, so its edge frays once it is seen
-       from the side. Fade it into the solid dark head as it turns away and
-       back in as it comes round, keeping every angle clean. */
+    /* Keep the portrait crisp and fully visible across the whole viewing arc. */
     if (faceMesh) {
-      const facing = Math.abs(Math.cos(bust.rotation.y));
-      faceMesh.material.opacity = THREE.MathUtils.smoothstep(facing, 0.24, 0.66);
-      faceMesh.visible = faceMesh.material.opacity > 0.02;
+      faceMesh.material.opacity = 1;
+      faceMesh.visible = true;
     }
     bust.position.y = Math.sin(t * 0.6) * 0.02;
     bust.position.z = Math.sin(t * 0.42) * 0.04;
@@ -446,7 +447,7 @@ if (canvas && host && hasWebGL()) {
         small ? 76 : 168,
         1.94,
         1.94,
-        small ? 0.44 : 0.56
+        small ? 0.15 : 0.2
       );
 
       const face = new THREE.Mesh(
@@ -455,28 +456,13 @@ if (canvas && host && hasWebGL()) {
           map: texture,
           transparent: true,
           alphaTest: 0.2,
-          roughness: 0.6,
-          metalness: 0.06,
+          roughness: 0.65,
+          metalness: 0.04,
           vertexColors: true,
         })
       );
       head.add(face);
       faceMesh = face;
-
-      /* A solid dark core fills the head. The photograph on its own is a
-         shell, so without this the background shows straight through it at
-         profile; the core is also what carries the silhouette once the
-         portrait has turned away. */
-      const coreGeometry = new THREE.SphereGeometry(1, small ? 24 : 48, small ? 18 : 32);
-      coreGeometry.scale(0.6, 0.74, 0.46);
-      const core = new THREE.Mesh(
-        coreGeometry,
-        new THREE.MeshStandardMaterial({ color: 0x101f2e, roughness: 0.95, metalness: 0.05 })
-      );
-      /* Kept a little behind the face's own plane: any closer and the two
-         surfaces fight at the silhouette as the bust turns. */
-      core.position.set(0, 0.02, -0.58);
-      head.add(core);
 
       ready = true;
       host.classList.add("has-webgl");

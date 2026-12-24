@@ -135,6 +135,52 @@ if (revealTargets.length) {
   }
 }
 
+/* Interactive About pipeline nodes -------------------------------------- */
+const pipeNodes = Array.from(document.querySelectorAll(".pipe-node[data-pipe-title]"));
+const pipeDetail = document.getElementById("pipe-detail");
+const pipeOutTitle = document.querySelector("[data-pipe-out-title]");
+const pipeOutDesc = document.querySelector("[data-pipe-out-desc]");
+
+if (pipeNodes.length && pipeDetail && pipeOutTitle && pipeOutDesc) {
+  const defaultTitle = pipeOutTitle.textContent;
+  const defaultDesc = pipeOutDesc.textContent;
+
+  function showNode(node) {
+    pipeNodes.forEach((item) => item.classList.toggle("is-active", item === node));
+    pipeOutTitle.textContent = node.getAttribute("data-pipe-title") || defaultTitle;
+    pipeOutDesc.textContent = node.getAttribute("data-pipe-desc") || defaultDesc;
+    const color = node.getAttribute("data-pipe-color") || "#5ce8d2";
+    pipeDetail.style.setProperty("--pipe-accent", color);
+    pipeDetail.style.borderColor = color;
+  }
+
+  function resetDetail() {
+    const focused = pipeNodes.find((item) => item === document.activeElement);
+    if (focused) {
+      showNode(focused);
+      return;
+    }
+    pipeNodes.forEach((item) => item.classList.remove("is-active"));
+    pipeOutTitle.textContent = defaultTitle;
+    pipeOutDesc.textContent = defaultDesc;
+    pipeDetail.style.removeProperty("--pipe-accent");
+    pipeDetail.style.borderColor = "";
+  }
+
+  pipeNodes.forEach((node) => {
+    node.addEventListener("pointerenter", () => showNode(node));
+    node.addEventListener("focus", () => showNode(node));
+    node.addEventListener("click", () => {
+      node.focus({ preventScroll: true });
+      showNode(node);
+    });
+    node.addEventListener("pointerleave", resetDetail);
+    node.addEventListener("blur", () => {
+      window.requestAnimationFrame(resetDetail);
+    });
+  });
+}
+
 /* Depth parallax on the about composition --------------------------------- */
 const parallaxModules = Array.from(
   document.querySelectorAll(".about-figure [data-depth]")
@@ -152,7 +198,7 @@ if (parallaxModules.length && !reduceMotion.matches) {
 
     parallaxModules.forEach((module) => {
       const depth = Number(module.dataset.depth || 0);
-      module.style.transform = `translate3d(0, ${(progress * depth * 46).toFixed(2)}px, 0)`;
+      module.style.transform = `translate3d(0, ${(progress * depth * 90).toFixed(2)}px, 0)`;
     });
     parallaxFrame = 0;
   }
@@ -328,8 +374,9 @@ const heroHost = document.querySelector(".hero-visual");
 
 if (heroHost) {
   const loadScene = () => {
-    import("./hero-scene.js").catch(() => {
+    import("./hero-scene.js").catch((error) => {
       /* WebGL or module loading failed: the CSS orbit fallback stays. */
+      console.warn("Hero 3D scene failed to load:", error);
     });
   };
 
