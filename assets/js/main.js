@@ -1,0 +1,341 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — page behaviour
+   Navigation, scroll progress, reveals, depth parallax, copy-email and the
+   contact form. Everything degrades to plain HTML without JavaScript.
+   ========================================================================== */
+
+import { initTilt } from "./tilt.js";
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Footer year -------------------------------------------------------------- */
+document.querySelectorAll("[data-year]").forEach((node) => {
+  node.textContent = String(new Date().getFullYear());
+});
+
+/* Header state + scroll progress ------------------------------------------ */
+const header = document.querySelector(".site-header");
+const progressBar = document.querySelector(".scroll-progress span");
+
+function onScrollFrame() {
+  const scrollY = window.scrollY || document.documentElement.scrollTop;
+  if (header) header.classList.toggle("is-scrolled", scrollY > 12);
+
+  if (progressBar) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(scrollY / max, 1) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  }
+}
+
+if (header || progressBar) {
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        onScrollFrame();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+  onScrollFrame();
+}
+
+/* Mobile navigation panel -------------------------------------------------- */
+const menuToggle = document.querySelector(".menu-toggle");
+const navPanel = document.querySelector(".nav-panel");
+
+if (menuToggle && navPanel) {
+  const panelLinks = Array.from(navPanel.querySelectorAll("a"));
+  navPanel.inert = true;
+
+  function setNav(open) {
+    document.body.classList.toggle("nav-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    navPanel.inert = !open;
+    if (open) {
+      const first = panelLinks[0];
+      if (first) first.focus({ preventScroll: true });
+    } else if (navPanel.contains(document.activeElement)) {
+      menuToggle.focus({ preventScroll: true });
+    }
+  }
+
+  menuToggle.addEventListener("click", () => {
+    setNav(!document.body.classList.contains("nav-open"));
+  });
+
+  panelLinks.forEach((link) => {
+    link.addEventListener("click", () => setNav(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("nav-open")) {
+      setNav(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && document.body.classList.contains("nav-open")) {
+      setNav(false);
+    }
+  });
+}
+
+/* Active section in the header nav --------------------------------------- */
+const sectionLinks = Array.from(document.querySelectorAll("[data-section]"));
+const sections = sectionLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if (sections.length && "IntersectionObserver" in window) {
+  const visible = new Set();
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target.id);
+        else visible.delete(entry.target.id);
+      });
+
+      sectionLinks.forEach((link) => {
+        const active = visible.has(link.getAttribute("href").slice(1));
+        link.setAttribute("aria-current", active ? "true" : "false");
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+/* Scroll reveals ---------------------------------------------------------- */
+const revealTargets = Array.from(document.querySelectorAll(".reveal"));
+
+if (revealTargets.length) {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+    revealTargets.forEach((node) => node.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+    );
+
+    revealTargets.forEach((node) => revealObserver.observe(node));
+  }
+}
+
+/* Depth parallax on the about composition --------------------------------- */
+const parallaxModules = Array.from(
+  document.querySelectorAll(".about-figure [data-depth]")
+);
+
+if (parallaxModules.length && !reduceMotion.matches) {
+  let parallaxFrame = 0;
+
+  function paintParallax() {
+    const figure = parallaxModules[0].closest(".about-figure");
+    if (!figure) return;
+    const rect = figure.getBoundingClientRect();
+    const viewport = window.innerHeight || 1;
+    const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+
+    parallaxModules.forEach((module) => {
+      const depth = Number(module.dataset.depth || 0);
+      module.style.transform = `translate3d(0, ${(progress * depth * 46).toFixed(2)}px, 0)`;
+    });
+    parallaxFrame = 0;
+  }
+
+  function requestParallax() {
+    if (parallaxFrame) return;
+    parallaxFrame = requestAnimationFrame(paintParallax);
+  }
+
+  window.addEventListener("scroll", requestParallax, { passive: true });
+  window.addEventListener("resize", requestParallax);
+  requestParallax();
+}
+
+/* Case study chapter index ------------------------------------------------ */
+const caseIndexLinks = Array.from(document.querySelectorAll(".case-index a"));
+
+if (caseIndexLinks.length && "IntersectionObserver" in window) {
+  const chapters = caseIndexLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  const chapterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        caseIndexLinks.forEach((link) => {
+          link.classList.toggle(
+            "is-active",
+            link.getAttribute("href") === `#${entry.target.id}`
+          );
+        });
+      });
+    },
+    { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+  );
+
+  chapters.forEach((chapter) => chapterObserver.observe(chapter));
+}
+
+/* Copy email -------------------------------------------------------------- */
+const copyButton = document.querySelector("[data-copy-email]");
+const copyStatus = document.querySelector(".copy-status");
+
+if (copyButton && copyStatus) {
+  copyButton.addEventListener("click", async () => {
+    const email = copyButton.getAttribute("data-copy-email") || "";
+    let copied = false;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch (error) {
+      const field = document.createElement("textarea");
+      field.value = email;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch (fallbackError) {
+        copied = false;
+      }
+      document.body.removeChild(field);
+    }
+
+    copyStatus.textContent = copied
+      ? `Copied — ${email}`
+      : `Copy unavailable. Email is ${email}`;
+
+    window.setTimeout(() => {
+      copyStatus.textContent = "";
+    }, 4000);
+  });
+}
+
+/* Contact form ------------------------------------------------------------ */
+const form = document.querySelector("#contact-form");
+
+if (form instanceof HTMLFormElement) {
+  const status = form.querySelector(".form-status");
+  const emailTarget = form.getAttribute("data-mailto") || "";
+
+  const fields = {
+    name: form.querySelector("#name"),
+    email: form.querySelector("#email"),
+    message: form.querySelector("#message"),
+  };
+
+  function errorFor(field) {
+    return form.querySelector(`[data-error-for="${field.id}"]`);
+  }
+
+  function validate() {
+    let firstInvalid = null;
+
+    const nameValue = fields.name ? fields.name.value.trim() : "";
+    const emailValue = fields.email ? fields.email.value.trim() : "";
+    const messageValue = fields.message ? fields.message.value.trim() : "";
+
+    const checks = [
+      [fields.name, nameValue.length > 1, "Please add your name."],
+      [
+        fields.email,
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue),
+        "Please add a valid email address.",
+      ],
+      [fields.message, messageValue.length > 4, "Please add a short message."],
+    ];
+
+    checks.forEach(([field, valid, message]) => {
+      if (!field) return;
+      const errorNode = errorFor(field);
+      field.setAttribute("aria-invalid", valid ? "false" : "true");
+      if (errorNode) errorNode.textContent = valid ? "" : message;
+      if (!valid && !firstInvalid) firstInvalid = field;
+    });
+
+    return firstInvalid;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (status) {
+      status.classList.remove("is-error", "is-success");
+      status.textContent = "";
+    }
+
+    const firstInvalid = validate();
+    if (firstInvalid) {
+      if (status) {
+        status.textContent = "Please check the highlighted fields.";
+        status.classList.add("is-error");
+      }
+      firstInvalid.focus();
+      return;
+    }
+
+    const nameValue = fields.name.value.trim();
+    const emailValue = fields.email.value.trim();
+    const messageValue = fields.message.value.trim();
+
+    const subject = encodeURIComponent(`Portfolio enquiry from ${nameValue}`);
+    const body = encodeURIComponent(`${messageValue}\n\n— ${nameValue}\n${emailValue}`);
+
+    if (status) {
+      status.textContent = "Opening your email app with the message ready to send.";
+      status.classList.add("is-success");
+    }
+
+    window.location.href = `mailto:${emailTarget}?subject=${subject}&body=${body}`;
+  });
+
+  Object.values(fields).forEach((field) => {
+    if (!field) return;
+    field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        field.setAttribute("aria-invalid", "false");
+        const errorNode = errorFor(field);
+        if (errorNode) errorNode.textContent = "";
+      }
+    });
+  });
+}
+
+/* Card tilt --------------------------------------------------------------- */
+initTilt();
+
+/* Hero portrait: loaded after first paint to keep the page fast ---------- */
+const heroHost = document.querySelector(".hero-visual");
+
+if (heroHost) {
+  const loadScene = () => {
+    import("./hero-scene.js").catch(() => {
+      /* WebGL or module loading failed: the CSS orbit fallback stays. */
+    });
+  };
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(loadScene, { timeout: 1200 });
+  } else {
+    window.addEventListener("load", loadScene, { once: true });
+  }
+}

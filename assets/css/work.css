@@ -1,0 +1,413 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — case study pages
+   ========================================================================== */
+
+.case-main {
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem));
+}
+
+.case-hero {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15rem;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.case-back:hover {
+  color: var(--cobalt);
+  border-bottom-color: var(--cobalt);
+}
+
+.case-back svg {
+  width: 12px;
+  height: 12px;
+}
+
+.case-title {
+  font-size: clamp(2.15rem, 5.4vw, 4.25rem);
+  letter-spacing: -0.045em;
+  max-width: 20ch;
+}
+
+.case-standfirst {
+  max-width: 54ch;
+  font-size: var(--step-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--ink-line);
+}
+
+.case-meta div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.case-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.case-meta dd {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.case-index {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.case-index p {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink-line);
+  margin-bottom: 0.25rem;
+}
+
+.case-index a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding-block: 0.2rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.case-index a:hover,
+.case-index a.is-active {
+  color: var(--cobalt);
+}
+
+.case-chapters {
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3.5rem);
+  min-width: 0;
+}
+
+.case-chapter {
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+
+.case-chapter h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.case-chapter .chapter-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.case-chapter p {
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.case-chapter p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.case-list {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 62ch;
+}
+
+.case-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.case-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--cobalt);
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.case-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Artifact panels -------------------------------------------------------- */
+
+.artifact {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  background: var(--cloud);
+  border: 1px solid rgba(233, 240, 250, 0.16);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 70px -48px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.artifact figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(23, 33, 43, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--specimen-soft);
+}
+
+.artifact svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Metrics strip ---------------------------------------------------------- */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink-line);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.metrics div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+}
+
+.metrics .value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--cobalt);
+}
+
+.metrics .label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Stack chips ------------------------------------------------------------ */
+
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+}
+
+.stack-row li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Next project ----------------------------------------------------------- */
+
+.case-next {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--ink-line);
+}
+
+.case-next a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.case-next .next-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.case-next a:hover .next-title {
+  color: var(--cobalt);
+}
+
+.case-next .next-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.case-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgba(92, 232, 210, 0.07);
+  border: 1px solid rgba(92, 232, 210, 0.32);
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: 0 0 70px -34px rgba(92, 232, 210, 0.6);
+}
+
+.case-cta p {
+  max-width: 34ch;
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 900px) {
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .case-index {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .case-index p {
+    width: 100%;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+  }
+
+  .artifact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Data tables ------------------------------------------------------------ */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.data-table caption {
+  text-align: left;
+  padding-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.data-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom-color: var(--ink-line-strong);
+}
+
+.data-table tbody td {
+  color: var(--ink-soft);
+}
+
+.data-table tbody td:first-child {
+  color: var(--ink);
+}

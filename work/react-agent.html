@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReAct agent from scratch — case study · Henok Frehun Tsige</title>
+    <meta
+      name="description"
+      content="Case study: a 660-line ReAct agent with no framework, and the evaluation that exposed why its first 100% accuracy result was meaningless."
+    />
+    <meta name="theme-color" content="#05080F" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ReAct agent from scratch — case study" />
+    <meta
+      property="og:description"
+      content="A minimal reasoning agent built by hand, plus an evaluation suite that separates tool-necessary tasks from controls."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/work.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+  </head>
+  <body class="case--react">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../index.html#top">
+          <span class="monogram" aria-hidden="true">HF</span>
+          <span>Henok Frehun</span>
+          <span class="brand-role">Signal / Structure</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--small" href="../index.html#contact">Start a conversation</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+            <span class="bars" aria-hidden="true"><i></i><i></i></span>
+            <span>Menu</span>
+          </button>
+        </div>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <nav class="nav-panel" id="nav-panel" aria-label="Sections">
+      <ul>
+        <li><a href="../index.html#about"><span>01</span>About</a></li>
+        <li><a href="../index.html#skills"><span>02</span>Skills</a></li>
+        <li><a href="../index.html#work"><span>03</span>Work</a></li>
+        <li><a href="../index.html#contact"><span>04</span>Contact</a></li>
+      </ul>
+      <div class="nav-panel-foot">
+        <a href="mailto:Henokfrehun15@gmail.com">Henokfrehun15@gmail.com</a>
+        <a href="tel:+251980488026">+251 980 488 026</a>
+        <span>Addis Ababa, Ethiopia · UTC+3</span>
+        <a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </nav>
+
+    <main id="main" class="case-main">
+      <div class="shell">
+        <div class="case-hero">
+          <a class="case-back" href="../index.html#work">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            All work
+          </a>
+          <p class="eyebrow"><span class="mark">Case study 04</span> · Open source · 2026</p>
+          <h1 class="case-title">ReAct agent from scratch</h1>
+          <p class="case-standfirst">
+            A 660-line reasoning agent with no framework — and the evaluation that
+            showed its first "100% accuracy" result measured nothing at all.
+          </p>
+          <div class="case-plate reveal" data-plate="dark">
+          <svg viewBox="0 0 480 300" role="img" aria-label="Loop diagram: thought leads to action, action calls tools, the observation returns to thought, and an evaluation score sits beside the loop.">
+                              <defs>
+                                <pattern id="react-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                                  <circle cx="1" cy="1" r="1" fill="#a9b8ff" fill-opacity="0.22" />
+                                </pattern>
+                                <marker id="react-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                                  <path d="M0 1 6 4 0 7" fill="none" stroke="#a9b8ff" stroke-opacity="0.9" stroke-width="1.3" />
+                                </marker>
+                              </defs>
+                              <rect width="480" height="300" fill="url(#react-dots)" />
+                              <g fill="none" stroke="#a9b8ff" stroke-opacity="0.22" stroke-dasharray="2 5">
+                                <circle cx="214" cy="150" r="96" />
+                                <circle cx="214" cy="150" r="128" />
+                              </g>
+                              <circle cx="214" cy="150" r="38" fill="#a9b8ff" fill-opacity="0.12" stroke="#a9b8ff" stroke-opacity="0.6" />
+                              <text x="214" y="147" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#e9f0fa">ReAct</text>
+                              <text x="214" y="161" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.2" fill="#a9b8ff">660 LINES</text>
+                              <g fill="#0b1220" stroke="#a9b8ff" stroke-opacity="0.55">
+                                <rect x="172" y="34" width="84" height="26" rx="13" />
+                                <rect x="272" y="216" width="104" height="26" rx="13" />
+                                <rect x="52" y="216" width="112" height="26" rx="13" />
+                              </g>
+                              <g font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.1" fill="#dfe6ff" text-anchor="middle">
+                                <text x="214" y="51">THOUGHT</text>
+                                <text x="324" y="233">ACTION</text>
+                                <text x="108" y="233">OBSERVATION</text>
+                              </g>
+                              <g fill="none" stroke="#a9b8ff" stroke-opacity="0.7" marker-end="url(#react-arrow)">
+                                <path d="M236 60c34 8 58 26 70 54" />
+                                <path d="M286 212c-18 20-44 28-70 26" />
+                                <path d="M150 210c-24-16-38-38-40-64" />
+                              </g>
+                              <g fill="none" stroke="#5ce8d2" stroke-opacity="0.6" stroke-dasharray="3 3" marker-end="url(#react-arrow)">
+                                <path d="M376 229h24" />
+                              </g>
+                              <rect x="404" y="216" width="46" height="26" rx="6" fill="#5ce8d2" fill-opacity="0.12" stroke="#5ce8d2" stroke-opacity="0.5" />
+                              <text x="427" y="233" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.9" fill="#5ce8d2">TOOLS</text>
+                              <text x="30" y="42" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#7f93a8">EVAL HARNESS</text>
+                              <text x="30" y="64" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1" fill="#7f93a8">PASS@1</text>
+                              <rect x="30" y="72" width="86" height="5" rx="2.5" fill="#a9b8ff" fill-opacity="0.16" />
+                              <rect x="30" y="72" width="74" height="5" rx="2.5" fill="#a9b8ff" fill-opacity="0.8" />
+                              <text x="30" y="94" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1" fill="#a9b8ff" fill-opacity="0.85">0.86 · 42 TASKS</text>
+                              <text x="30" y="276" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.2" fill="#7f93a8">JSONL TRACES · NO FRAMEWORK</text>
+                            </svg>
+          </div>
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Author</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt>Scope</dt>
+              <dd>Agent loop, tools, evals</dd>
+            </div>
+            <div>
+              <dt>Core stack</dt>
+              <dd>Python · OpenAI-compatible APIs</dd>
+            </div>
+          </dl>
+
+          <div class="case-links">
+            <a class="btn btn--ghost btn--small" href="https://github.com/henokfrehun15/ReAct-Agent" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          </div>
+
+        </div>
+
+        <div class="case-layout">
+          <aside class="case-index" aria-label="On this page">
+            <p>On this page</p>
+            <a href="#overview">Overview</a>
+            <a href="#measurement">The measurement bug</a>
+            <a href="#fix">The fix</a>
+            <a href="#results">Results</a>
+            <a href="#learned">What it taught me</a>
+            <a href="#stack">Stack</a>
+          </aside>
+
+          <div class="case-chapters">
+            <section class="case-chapter reveal" id="overview">
+              <p class="chapter-label">01 — Overview</p>
+              <h2>Build the loop yourself before you trust a framework.</h2>
+              <p>
+                ReAct agents alternate reasoning and acting: the model thinks about
+                the next step, decides whether to call a tool, gets the result back,
+                and repeats until it can answer. Every framework does this. I wanted
+                to know exactly what "this" is.
+              </p>
+              <p>
+                The implementation is <strong>660 lines</strong> across the agent
+                and its tools: a pure ReAct loop, a tool registry, and JSONL
+                tracing so every step of a run can be replayed. It works with any
+                OpenAI-compatible chat API — Gemini, Groq — by using the `openai`
+                SDK purely as an HTTP client with a custom `base_url`.
+              </p>
+              <div class="metrics">
+                <div>
+                  <span class="value">660</span>
+                  <span class="label">Lines of Python</span>
+                </div>
+                <div>
+                  <span class="value">0</span>
+                  <span class="label">Agent frameworks</span>
+                </div>
+                <div>
+                  <span class="value">2</span>
+                  <span class="label">Evaluation versions</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="case-chapter reveal" id="measurement">
+              <p class="chapter-label">02 — The measurement bug</p>
+              <h2>The first evaluation scored 100%. It was worthless.</h2>
+              <p>
+                Version one ran twelve general-knowledge questions. The agent
+                answered all twelve correctly, so the evaluation reported
+                <strong>100% accuracy</strong>. The tool-use rate was 25% — the
+                agent matched a tool call on three of twelve tasks.
+              </p>
+              <p>
+                Both numbers were technically true and completely misleading. Every
+                question could be answered from the model's memory, so skipping the
+                tools still produced correct answers. The evaluation never asked
+                anything the agent <em>needed</em> a tool for. A tool-use benchmark
+                where tools are optional measures nothing.
+              </p>
+              <p>
+                That's the failure mode I see most often in agent evaluations: the
+                tasks are too easy, the metric looks great, and nobody notices that
+                the thing being measured isn't happening.
+              </p>
+            </section>
+
+            <section class="case-chapter reveal" id="fix">
+              <p class="chapter-label">03 — The fix</p>
+              <h2>Split the tasks by what they require.</h2>
+              <p>
+                Version two runs fifteen tasks in two categories:
+              </p>
+              <ul class="case-list">
+                <li>
+                  <strong>Tool-necessary.</strong> Tasks that cannot be answered
+                  from memory — arithmetic, time and date maths, facts from a
+                  fictional note the model has never seen. It has to call a tool.
+                </li>
+                <li>
+                  <strong>Tool-unnecessary (controls).</strong> Tasks that should be
+                  answered without any tool call at all. These test whether the
+                  agent knows when <em>not</em> to act.
+                </li>
+              </ul>
+              <p>
+                Version two also compares two system prompts: a permissive one
+                ("don't call tools if you can answer directly") and a mandatory one
+                ("always use the calculator for arithmetic, always use the clock for
+                time"). The gap between them turned out to be the most interesting
+                result in the project.
+              </p>
+            </section>
+
+            <section class="case-chapter reveal" id="results">
+              <p class="chapter-label">04 — Results</p>
+              <h2>The honest numbers.</h2>
+              <table class="data-table">
+                <caption>Evaluation v1 vs v2</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col">Eval v1</th>
+                    <th scope="col">Eval v2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Task count</td>
+                    <td>12 general-knowledge</td>
+                    <td>15 tasks × 2 types</td>
+                  </tr>
+                  <tr>
+                    <td>Answer accuracy</td>
+                    <td>100% (from memory)</td>
+                    <td>71.8% tool-necessary · 100% controls</td>
+                  </tr>
+                  <tr>
+                    <td>Tool use when necessary</td>
+                    <td>25% (3 / 12)</td>
+                    <td>84.6% permissive · 92.3% mandatory</td>
+                  </tr>
+                  <tr>
+                    <td>Unnecessary tool use</td>
+                    <td>Not measured</td>
+                    <td>0%</td>
+                  </tr>
+                  <tr>
+                    <td>Prompt sensitivity</td>
+                    <td>None reported</td>
+                    <td>Permissive prompts cause systematic tool avoidance</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                The v2 accuracy is lower and far more useful. 71.8% on tasks that
+                genuinely require a tool is a real number to improve; 100% on tasks
+                that don't is decoration.
+              </p>
+            </section>
+
+            <section class="case-chapter reveal" id="learned">
+              <p class="chapter-label">05 — What it taught me</p>
+              <h2>Three things I now check before trusting an agent result.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>Could the model pass without the tool?</strong> If yes,
+                  the benchmark is measuring memory, not tool use.
+                </li>
+                <li>
+                  <strong>Are there control tasks?</strong> An agent that calls a
+                  tool on every task is as broken as one that never does. Measure
+                  both directions.
+                </li>
+                <li>
+                  <strong>How much does the prompt decide?</strong> A permissive
+                  prompt dropped tool use to roughly a quarter of necessary cases;
+                  a mandatory one lifted it to over ninety percent. That's a prompt
+                  artifact, not a capability change — and it has to be reported.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="stack">
+              <p class="chapter-label">06 — Stack</p>
+              <h2>Deliberately small.</h2>
+              <ul class="stack-row">
+                <li>Python</li>
+                <li>ReAct loop</li>
+                <li>Tool registry</li>
+                <li>JSONL tracing</li>
+                <li>OpenAI-compatible APIs</li>
+                <li>Custom evals</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="case-next">
+          <p class="eyebrow">Next case study</p>
+          <a href="multilingual-ocr.html">
+            <span class="next-title">Multilingual Offline OCR</span>
+            <span class="next-meta">Final year project · 2026 →</span>
+          </a>
+        </div>
+
+        <div class="case-cta">
+          <p>Evaluating agents is the part most teams get wrong. Happy to talk about it.</p>
+          <a class="btn btn--primary" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-top">
+          <h2><a href="mailto:Henokfrehun15@gmail.com">Let's build something that keeps working.</a></h2>
+          <div class="footer-cols">
+            <div>
+              <h3>Sections</h3>
+              <ul>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a href="../index.html#work">Work</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Elsewhere</h3>
+              <ul>
+                <li><a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li><a href="mailto:Henokfrehun15@gmail.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Henok Frehun Tsige · Addis Ababa</span>
+          <span>Hand-built with HTML, CSS &amp; Three.js</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="../assets/js/main.js"></script>
+  </body>
+</html>

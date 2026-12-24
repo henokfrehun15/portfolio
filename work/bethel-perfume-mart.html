@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bethel Perfume &amp; Mart — case study · Henok Frehun Tsige</title>
+    <meta
+      name="description"
+      content="Case study: a live full-stack storefront and admin dashboard for a perfume retailer — Next.js, Express, PostgreSQL, JWT auth and free-tier deployment."
+    />
+    <meta name="theme-color" content="#05080F" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Bethel Perfume &amp; Mart — case study" />
+    <meta
+      property="og:description"
+      content="A production storefront with cart, checkout, order tracking and a JWT-protected admin, deployed on free-tier infrastructure."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/work.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+  </head>
+  <body class="case--bethel">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../index.html#top">
+          <span class="monogram" aria-hidden="true">HF</span>
+          <span>Henok Frehun</span>
+          <span class="brand-role">Signal / Structure</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--small" href="../index.html#contact">Start a conversation</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+            <span class="bars" aria-hidden="true"><i></i><i></i></span>
+            <span>Menu</span>
+          </button>
+        </div>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <nav class="nav-panel" id="nav-panel" aria-label="Sections">
+      <ul>
+        <li><a href="../index.html#about"><span>01</span>About</a></li>
+        <li><a href="../index.html#skills"><span>02</span>Skills</a></li>
+        <li><a href="../index.html#work"><span>03</span>Work</a></li>
+        <li><a href="../index.html#contact"><span>04</span>Contact</a></li>
+      </ul>
+      <div class="nav-panel-foot">
+        <a href="mailto:Henokfrehun15@gmail.com">Henokfrehun15@gmail.com</a>
+        <a href="tel:+251980488026">+251 980 488 026</a>
+        <span>Addis Ababa, Ethiopia · UTC+3</span>
+        <a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </nav>
+
+    <main id="main" class="case-main">
+      <div class="shell">
+        <div class="case-hero">
+          <a class="case-back" href="../index.html#work">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            All work
+          </a>
+          <p class="eyebrow"><span class="mark">Case study 03</span> · Live product · 2026</p>
+          <h1 class="case-title">Bethel Perfume &amp; Mart</h1>
+          <p class="case-standfirst">
+            A real retailer was taking orders through chat messages. This is the
+            storefront and admin dashboard that replaced it — cart, checkout,
+            order tracking, and a protected back office, running on free-tier
+            infrastructure.
+          </p>
+          <div class="case-plate reveal" data-plate="light">
+          <svg viewBox="0 0 480 300" role="img" aria-label="Storefront mock: a perfume bottle with a price tag beside an order summary card listing three items, a total and a checkout button.">
+                              <defs>
+                                <linearGradient id="btl-glass" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0" stop-color="#f7d9c4" />
+                                  <stop offset="0.55" stop-color="#e8a98f" />
+                                  <stop offset="1" stop-color="#c9736a" />
+                                </linearGradient>
+                              </defs>
+                              <rect width="480" height="300" fill="#f8f5f2" />
+                              <circle cx="120" cy="150" r="86" fill="#efdfd4" />
+                              <rect x="96" y="112" width="52" height="14" rx="3" fill="#c9736a" />
+                              <rect x="106" y="94" width="32" height="20" rx="3" fill="#8f5a4e" />
+                              <rect x="88" y="126" width="68" height="96" rx="10" fill="url(#btl-glass)" stroke="#8f5a4e" stroke-opacity="0.35" />
+                              <rect x="98" y="158" width="48" height="40" rx="3" fill="#fffaf6" fill-opacity="0.86" />
+                              <g fill="#8f5a4e" fill-opacity="0.5">
+                                <rect x="104" y="168" width="36" height="3" />
+                                <rect x="104" y="176" width="26" height="3" />
+                                <rect x="104" y="186" width="32" height="3" />
+                              </g>
+                              <path d="M92 138c6 4 6 60 0 74" stroke="#fffaf6" stroke-opacity="0.7" stroke-width="3" fill="none" />
+                              <g transform="translate(48 210)">
+                                <rect width="86" height="26" rx="13" fill="#8f5a4e" />
+                                <text x="43" y="17" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.8" fill="#fdf6f0">1 250 ETB</text>
+                              </g>
+                              <rect x="196" y="30" width="240" height="240" rx="12" fill="#ffffff" stroke="#17212B" stroke-opacity="0.14" />
+                              <text x="216" y="58" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#7b8a9c">ORDER #1042</text>
+                              <g transform="translate(388 42)">
+                                <rect width="34" height="16" rx="8" fill="#2f8f6b" fill-opacity="0.14" />
+                                <circle cx="9" cy="8" r="2.6" fill="#2f8f6b" />
+                                <text x="15" y="11" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#2f8f6b">LIVE</text>
+                              </g>
+                              <path d="M216 70h200" stroke="#17212B" stroke-opacity="0.1" />
+                              <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#3c4a58">
+                                <text x="216" y="94">Oud No. 4 · 50ml</text>
+                                <text x="216" y="120">Musk Rose · 30ml</text>
+                                <text x="216" y="146">Bakhoor set</text>
+                              </g>
+                              <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#7b8a9c" text-anchor="end">
+                                <text x="416" y="94">1 250</text>
+                                <text x="416" y="120">890</text>
+                                <text x="416" y="146">2 400</text>
+                              </g>
+                              <path d="M216 162h200" stroke="#17212B" stroke-opacity="0.1" />
+                              <text x="216" y="186" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#7b8a9c">TOTAL</text>
+                              <text x="416" y="186" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" fill="#17212B">4 540 ETB</text>
+                              <rect x="216" y="202" width="200" height="34" rx="6" fill="#c9736a" />
+                              <text x="316" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.4" fill="#fffaf6">CHECKOUT</text>
+                              <text x="216" y="254" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.1" fill="#9aa7b6">CART · PAYMENT · ADMIN · JWT</text>
+                            </svg>
+          </div>
+          <dl class="case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Full-stack engineer, solo</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Live in production</dd>
+            </div>
+            <div>
+              <dt>Core stack</dt>
+              <dd>Next.js · Express · Postgres</dd>
+            </div>
+          </dl>
+
+          <div class="case-links">
+            <a class="btn btn--ghost btn--small" href="https://bethel-perfume-mart.vercel.app" target="_blank" rel="noreferrer">Live site <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+            <a class="btn btn--ghost btn--small" href="https://github.com/henokfrehun15/Bethel-Perfume-Mart" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          </div>
+
+        </div>
+
+        <div class="case-layout">
+          <aside class="case-index" aria-label="On this page">
+            <p>On this page</p>
+            <a href="#overview">Overview</a>
+            <a href="#brief">The brief</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#decisions">Decisions</a>
+            <a href="#outcome">Outcome</a>
+            <a href="#next-steps">What I'd do next</a>
+          </aside>
+
+          <div class="case-chapters">
+            <section class="case-chapter reveal" id="overview">
+              <p class="chapter-label">01 — Overview</p>
+              <h2>A shop that has to be used by someone who isn't a developer.</h2>
+              <p>
+                Bethel Perfume &amp; Mart sells perfume and everyday goods. Orders
+                used to arrive as messages: a photo of a product, a name, an
+                address, a promise to pay on delivery. The shop needed a real
+                storefront for customers and a back office that the owner could
+                run without help.
+              </p>
+              <p>
+                The build is two applications: a Next.js storefront with cart,
+                checkout, order confirmation and tracking, and an Express +
+                PostgreSQL API with a JWT-protected admin for products,
+                categories, orders and store settings.
+              </p>
+              <div class="metrics">
+                <div>
+                  <span class="value">3</span>
+                  <span class="label">Deployed services</span>
+                </div>
+                <div>
+                  <span class="value">4</span>
+                  <span class="label">Admin modules</span>
+                </div>
+                <div>
+                  <span class="value">$0</span>
+                  <span class="label">Monthly hosting</span>
+                </div>
+              </div>
+              <p>
+                <a class="link-arrow" href="https://bethel-perfume-mart.vercel.app" target="_blank" rel="noreferrer">
+                  Open the live storefront
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </p>
+            </section>
+
+            <section class="case-chapter reveal" id="brief">
+              <p class="chapter-label">02 — The brief</p>
+              <h2>What the shop actually needed.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>Browse and buy without messaging anyone.</strong>
+                  Products, categories, a cart that survives a refresh, and a
+                  checkout that takes a delivery address.
+                </li>
+                <li>
+                  <strong>Know where an order is.</strong> Confirmation
+                  immediately, then tracking by order number.
+                </li>
+                <li>
+                  <strong>Run the shop from a browser.</strong> Add a product,
+                  change a price, mark an order as delivered — by the owner, not by
+                  me.
+                </li>
+                <li>
+                  <strong>Keep the operating cost at zero.</strong> A small
+                  retailer can't carry a monthly hosting bill while the store is
+                  still growing.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="architecture">
+              <p class="chapter-label">03 — Architecture</p>
+              <h2>Three services, one contract.</h2>
+
+              <figure class="artifact">
+                <svg viewBox="0 0 800 200" role="img" aria-label="Architecture diagram: a Next.js storefront and admin call an Express API, which reads and writes PostgreSQL and sends new-order notifications through WhatsApp deep links.">
+                  <defs>
+                    <marker id="cs3-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0 0 8 4 0 8z" fill="#17212B" fill-opacity="0.5" />
+                    </marker>
+                  </defs>
+                  <g stroke="#17212B" stroke-opacity="0.28" fill="#ffffff">
+                    <rect x="6" y="24" width="180" height="56" />
+                    <rect x="6" y="104" width="180" height="56" />
+                    <rect x="286" y="64" width="180" height="56" />
+                    <rect x="566" y="24" width="180" height="56" />
+                    <rect x="566" y="104" width="180" height="56" />
+                  </g>
+                  <g fill="#2457D6">
+                    <rect x="6" y="24" width="180" height="4" />
+                    <rect x="6" y="104" width="180" height="4" />
+                  </g>
+                  <rect x="286" y="64" width="180" height="4" fill="#17212B" fill-opacity="0.35" />
+                  <rect x="566" y="24" width="180" height="4" fill="#17212B" fill-opacity="0.2" />
+                  <rect x="566" y="104" width="180" height="4" fill="#E95335" />
+                  <g stroke="#17212B" stroke-opacity="0.5" marker-end="url(#cs3-arrow)" fill="none">
+                    <path d="M186 52h96" />
+                    <path d="M186 132h96" />
+                    <path d="M466 80l96-28" />
+                    <path d="M466 104l96 28" />
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="13" fill="#17212B">
+                    <text x="20" y="50">Next.js storefront</text>
+                    <text x="20" y="130">Admin dashboard</text>
+                    <text x="300" y="90">Express API</text>
+                    <text x="580" y="50">PostgreSQL</text>
+                    <text x="580" y="130">WhatsApp notify</text>
+                  </g>
+                  <g font-family="Inter, sans-serif" font-size="11" fill="#41505F">
+                    <text x="20" y="68">cart · checkout · tracking</text>
+                    <text x="20" y="148">JWT · products · orders</text>
+                    <text x="300" y="108">Zod · bcrypt · SQL</text>
+                    <text x="580" y="68">versioned migrations</text>
+                    <text x="580" y="148">wa.me deep link</text>
+                  </g>
+                </svg>
+                <figcaption>
+                  <span>Figure 01 — Deployment shape</span>
+                  <span>Vercel · Render · Neon</span>
+                </figcaption>
+              </figure>
+
+              <ul class="case-list">
+                <li>
+                  <strong>Storefront.</strong> Next.js App Router with React 19 and
+                  TypeScript, Tailwind for the interface, and cart state kept in
+                  browser storage so a refresh doesn't lose the basket.
+                </li>
+                <li>
+                  <strong>API.</strong> Express 5 in TypeScript, with Zod
+                  validating every request body before it reaches a controller.
+                </li>
+                <li>
+                  <strong>Database.</strong> PostgreSQL with plain SQL migration
+                  files and a seed script — versioned schema, no ORM magic between
+                  me and the queries.
+                </li>
+                <li>
+                  <strong>Admin.</strong> JWT auth with bcrypt-hashed passwords
+                  guards products, categories, orders and store settings.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="decisions">
+              <p class="chapter-label">04 — Decisions</p>
+              <h2>Four calls that kept it shippable.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>Two apps, one API contract.</strong> The storefront and
+                  the admin are different products for different people. Sharing
+                  an API but not a UI kept both simple.
+                </li>
+                <li>
+                  <strong>Plain SQL over an ORM.</strong> The schema is small and
+                  the queries are known. Migration files make changes reviewable
+                  and reproducible, and there's no generated layer to debug.
+                </li>
+                <li>
+                  <strong>WhatsApp deep links instead of the paid API.</strong> The
+                  shop already lives in WhatsApp. A `wa.me` link with the order
+                  pre-filled gets the notification to the owner at zero cost, with
+                  an optional webhook for anything more automated later.
+                </li>
+                <li>
+                  <strong>Free-tier deployment, deliberately.</strong> Vercel for
+                  the front end, Render for the API, Neon for Postgres, Supabase
+                  Storage for images. The trade-off is cold starts, and it's the
+                  right trade for a shop at this stage.
+                </li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="outcome">
+              <p class="chapter-label">05 — Outcome</p>
+              <h2>Live, and used without me in the room.</h2>
+              <p>
+                The storefront is deployed and publicly reachable, with a working
+                cart, checkout, order confirmation and tracking. The admin
+                dashboard is behind authentication and covers the four things the
+                owner needs: products, categories, orders and store settings.
+              </p>
+              <p>
+                The part I'm happiest with is unglamorous: the owner can change a
+                price without asking anyone. That's the difference between a demo
+                and a product.
+              </p>
+              <ul class="stack-row">
+                <li>Next.js 16</li>
+                <li>React 19</li>
+                <li>TypeScript</li>
+                <li>Tailwind CSS</li>
+                <li>Express 5</li>
+                <li>PostgreSQL</li>
+                <li>JWT</li>
+                <li>Zod</li>
+                <li>Docker</li>
+              </ul>
+            </section>
+
+            <section class="case-chapter reveal" id="next-steps">
+              <p class="chapter-label">06 — What I'd do next</p>
+              <h2>Payments, and a real image pipeline.</h2>
+              <ul class="case-list">
+                <li>
+                  <strong>Online payment.</strong> Right now it's cash on delivery,
+                  which is normal here but limits the shop to its own city.
+                </li>
+                <li>
+                  <strong>Image optimisation.</strong> Product photos should be
+                  resized and served in modern formats automatically instead of
+                  trusting whatever the phone produced.
+                </li>
+                <li>
+                  <strong>Inventory counts.</strong> Products can be hidden, but
+                  stock isn't tracked yet — the next real operational need.
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="case-next">
+          <p class="eyebrow">Next case study</p>
+          <a href="react-agent.html">
+            <span class="next-title">ReAct agent from scratch</span>
+            <span class="next-meta">Open source · 2026 →</span>
+          </a>
+        </div>
+
+        <div class="case-cta">
+          <p>Need a product that a non-technical owner can actually run? Let's talk.</p>
+          <a class="btn btn--primary" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-top">
+          <h2><a href="mailto:Henokfrehun15@gmail.com">Let's build something that keeps working.</a></h2>
+          <div class="footer-cols">
+            <div>
+              <h3>Sections</h3>
+              <ul>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a href="../index.html#work">Work</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Elsewhere</h3>
+              <ul>
+                <li><a href="https://github.com/henokfrehun15" target="_blank" rel="noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/henok-frehun-ab788a251/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li><a href="mailto:Henokfrehun15@gmail.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Henok Frehun Tsige · Addis Ababa</span>
+          <span>Hand-built with HTML, CSS &amp; Three.js</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="../assets/js/main.js"></script>
+  </body>
+</html>

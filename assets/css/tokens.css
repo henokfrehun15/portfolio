@@ -1,0 +1,70 @@
+/* ==========================================================================
+   SIGNAL / STRUCTURE — design tokens
+   Deep-field palette, editorial type scale, spacing and motion.
+   ========================================================================== */
+
+:root {
+  /* Surfaces -------------------------------------------------------------- */
+  --paper: #05080f;
+  --paper-deep: #03060b;
+  --surface: #0a111b;
+  --surface-2: #0e1724;
+  --surface-3: #14202f;
+  --cloud: #f1f5fb; /* light specimen plates: project diagrams, case studies */
+  --specimen-soft: #586a80;
+
+  /* Ink ------------------------------------------------------------------- */
+  --ink: #e9f0fa;
+  --ink-soft: #9dadc4;
+  --ink-dim: #74869c;
+  --ink-line: rgba(233, 240, 250, 0.1);
+  --ink-line-strong: rgba(233, 240, 250, 0.24);
+
+  /* Accents --------------------------------------------------------------- */
+  --cobalt: #5ce8d2; /* signal mint — primary accent */
+  --cobalt-deep: #2fc7b1;
+  --vermilion: #ff7a5c; /* warm marker, used sparingly */
+  --pistachio: #a9b8ff; /* periwinkle depth accent */
+  --glow: rgba(92, 232, 210, 0.32);
+  --glow-soft: rgba(92, 232, 210, 0.1);
+
+  /* One accent per project, so the work reads as four systems ------------ */
+  --accent-rag: #5ce8d2;
+  --accent-ocr: #f6b25c;
+  --accent-bethel: #ff9b8a;
+  --accent-react: #a9b8ff;
+
+  /* Type ------------------------------------------------------------------ */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step-hero: clamp(2.75rem, 7.2vw, 7rem);
+  --step-h2: clamp(2rem, 4.4vw, 3.6rem);
+  --step-h3: clamp(1.25rem, 1.7vw, 1.6rem);
+  --step-lead: clamp(1.0625rem, 1.3vw, 1.375rem);
+  --step-body: 1.0625rem;
+  --step-small: 0.8125rem;
+
+  /* Space ----------------------------------------------------------------- */
+  --space-2xs: 0.5rem;
+  --space-xs: 1rem;
+  --space-sm: 1.5rem;
+  --space-md: 2rem;
+  --space-lg: 3rem;
+  --space-xl: 4.5rem;
+  --space-2xl: clamp(5.5rem, 11vw, 10rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --max-width: 1440px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --header-h: 4.5rem;
+
+  /* Motion ---------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 800ms;
+}
