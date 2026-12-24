@@ -411,6 +411,49 @@ if (form instanceof HTMLFormElement) {
   });
 }
 
+/* Document lightbox viewer ----------------------------------------------- */
+const docModal = document.getElementById("doc-modal");
+const docTriggers = Array.from(document.querySelectorAll("[data-doc-src]"));
+
+if (docModal instanceof HTMLDialogElement && docTriggers.length) {
+  const modalTitle = docModal.querySelector("[data-doc-modal-title]");
+  const modalMeta = docModal.querySelector("[data-doc-modal-meta]");
+  const modalImg = docModal.querySelector("[data-doc-modal-img]");
+  const modalOpen = docModal.querySelector("[data-doc-modal-open]");
+  const modalDownload = docModal.querySelector("[data-doc-modal-download]");
+  const modalClose = docModal.querySelector("[data-doc-modal-close]");
+
+  docTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const src = trigger.getAttribute("data-doc-src") || "";
+      const title = trigger.getAttribute("data-doc-title") || "Document";
+      const meta = trigger.getAttribute("data-doc-meta") || "";
+      const dl = trigger.getAttribute("data-doc-download") || "";
+
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalMeta) modalMeta.textContent = meta;
+      if (modalImg instanceof HTMLImageElement) {
+        modalImg.src = src;
+        modalImg.alt = title;
+      }
+      if (modalOpen instanceof HTMLAnchorElement) modalOpen.href = src;
+      if (modalDownload instanceof HTMLAnchorElement) {
+        modalDownload.href = src;
+        modalDownload.setAttribute("download", dl);
+      }
+      docModal.showModal();
+    });
+  });
+
+  if (modalClose) {
+    modalClose.addEventListener("click", () => docModal.close());
+  }
+
+  docModal.addEventListener("click", (event) => {
+    if (event.target === docModal) docModal.close();
+  });
+}
+
 /* Card tilt --------------------------------------------------------------- */
 initTilt();
 
